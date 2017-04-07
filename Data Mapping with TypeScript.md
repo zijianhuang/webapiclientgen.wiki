@@ -2,7 +2,7 @@
 
 #1. Simple Types
 The following code snippet may illustrate the mapping between .NET simple types and TypeScript types.
-{code:c#}
+```C#
         static readonly Dictionary<string, string> typeMap = new Dictionary<string, string>()
         {
             {typeof(int).FullName, "number"},
@@ -26,12 +26,12 @@ The following code snippet may illustrate the mapping between .NET simple types 
             {typeof(DateTimeOffset).FullName, "Date"},
             //TimeSpan is not so supported in Javascript
         };
-{code:c#}
+```
 
 #1. Array
 In addition to CLR array, the types illustrated in the following code snippet are translated into TypeScript array.
 
-{code:c#}
+```C#
         static readonly System.Collections.Generic.HashSet<string> arrayTypeNames = new System.Collections.Generic.HashSet<string>(
         new string[]() {
             typeof(IEnumerable<>).FullName,
@@ -44,7 +44,7 @@ In addition to CLR array, the types illustrated in the following code snippet ar
             typeof(IReadOnlyCollection<>).FullName
        }
        );
-{code:c#}
+```
 
 **Hints:**
 Since Javascript supports only single dimensional array, this article "[Tricky Array](Tricky-Array)" may help you to deal with multidimensional array.
@@ -73,12 +73,12 @@ In Javascript, the key of an indexer must be string.
 
 #1. Nullable or Required
 By default, all members generated in a TypeScript interface are optional, unless the members in the .NET classes are decorated with one of the following:
-{code:c#}
+```C#
 [DataMember(IsRequired =true)](DataMember(IsRequired-=true))
 ...
 [JsonProperty(Required = Required.Always)](JsonProperty(Required-=-Required.Always))
 ...
 [Required](Required)
 ...
-{code:c#}
+```
 

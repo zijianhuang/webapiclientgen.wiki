@@ -28,7 +28,7 @@ Please refer to [examples of cherry picking](examples-of-cherry-picking).
 **Remarks:**
 ASP.NET MVC / Web API Help Page has such logic as illustrated in the code snippet below.
 
-{code:c#}
+```C#
         private static bool ShouldDisplayMember(MemberInfo member, bool hasDataContractAttribute)
         {
             JsonIgnoreAttribute jsonIgnore = member.GetCustomAttribute<JsonIgnoreAttribute>();
@@ -55,6 +55,6 @@ ASP.NET MVC / Web API Help Page has such logic as illustrated in the code snippe
                 (apiExplorerSetting == null || !apiExplorerSetting.IgnoreApi) &&
                 (!hasDataContractAttribute || hasMemberAttribute);
         }
-{code:c#}
+```
 
 WebApiClientGen does not deal with XmlIgnoreAttribute since NoeSerializedAttribute is more appropriate in Web API designs. 

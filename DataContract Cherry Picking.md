@@ -17,7 +17,7 @@ Config:
 
 Generated client data models:
 
-{code:C#}
+```C#
 namespace DemoWebApi.DemoData.Client
 {
     
@@ -476,4 +476,4 @@ namespace DemoWebApi.Models.Client
         }
     }
 }
-{code:C#}
+```

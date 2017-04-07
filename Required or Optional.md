@@ -2,15 +2,15 @@ By default, all fields/properties in the client data models generated are option
 
 For example,
 
-{code:c#}
+```C#
         [DataMember(IsRequired =true)](DataMember(IsRequired-=true))//MVC and Web API does not care
         [System.ComponentModel.DataAnnotations.Required](System.ComponentModel.DataAnnotations.Required)//MVC and Web API care about only this
         public string Name { get; set; }
-{code:c#}
+```
  
 will be translated to client C1. codes:
 
-{code:c#}
+```C#
         [System.ComponentModel.DataAnnotations.RequiredAttribute()](System.ComponentModel.DataAnnotations.RequiredAttribute())
         public string Name
         {
@@ -23,7 +23,7 @@ will be translated to client C1. codes:
                 _Name = value;
             }
         }
-{code:c#}
+```
 
 or client TypeScript codes:
 
@@ -57,7 +57,7 @@ And there are 2 ways for checking ModelState.IsValid:
 1. Examine ModelState.IsValid at the beginning of respective Web API functions.
 1. Create a custom action filter attribute and apply it to some API functions, or globally, as shown below.
 
-{code:c#}
+```C#
     public class ValidateModelAttribute : ActionFilterAttribute
     {
         public override void OnActionExecuting(HttpActionContext actionContext)
@@ -71,4 +71,4 @@ And there are 2 ways for checking ModelState.IsValid:
             }
         }
     }
-{code:c#}
+```

@@ -10,7 +10,7 @@ In WebApiClientGen, the representation of tuples is in favor of the C#'s constru
 
 And because Tuple is decorated by SerializableAttribute, in the deserialized data the properties has prefix "m_" like "m_Item1", To make the serialization with .NET client codes and TypeScript client codes work with the exact matching between service data models of tuple and client data models,, you may append a line for DefaultContractResolver in function Register of class WebApiConfig in the App_Start folder:
 
-{code:c#}
+```C#
     public static class WebApiConfig
     {
         public static void Register(HttpConfiguration config)
@@ -34,7 +34,7 @@ And because Tuple is decorated by SerializableAttribute, in the deserialized dat
             //this will support Tuple serialization in JSON
         }
     }
-{code:c#}
+```
 
 And this solution will make the serialized data have properties like "Item1" and "Item2" etc., keeping the consistency in both ends.
 
@@ -42,7 +42,7 @@ And this solution will make the serialized data have properties like "Item1" and
 
 C1. client API codes:
 
-{code:c#}
+```C#
         /// <summary>
         /// 
         /// GET api/Tuple/Tuple7
@@ -218,7 +218,7 @@ C1. client API codes:
             }
             }
         }
-{code:c#}
+```
 
 
 TypeScript client API codes:

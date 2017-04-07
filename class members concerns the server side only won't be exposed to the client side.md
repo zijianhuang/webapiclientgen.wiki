@@ -1,6 +1,6 @@
 In a typical Web API that deals with business logic rather than only visual effects of AJAX, the POCO classes of domain models may have some members for Entity Framework only, like this one:
 
-{code:c#}
+```C#
     [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
     [Serializable](Serializable)
     public class Entity : ITrackableEntity
@@ -70,6 +70,6 @@ In a typical Web API that deals with business logic rather than only visual effe
     } 
 
 
-{code:c#}
+```
 
 Obviously there are properties for foreign keys and time stamps of the database, which should not concern the client programs. The DataContractAttribute provides a clear semantic way of cherry picking class members for client proxy classes. This is a fairly basic practice in WCF, and WebApiClientGen endorse such practice for ASP.NET Web API.

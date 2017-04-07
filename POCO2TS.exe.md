@@ -3,7 +3,7 @@ Poco2Ts.exe generates TypeScript data  model interfaces from POCO classes decora
 1. Getting Started
 You have POCO classes in assembly DemoWebApi.DemoData.dll, which are decorated by DataContractAttribute, to be used for data models, WCF, Entity Framework Code First and serialization with XML or JSON.
 
-{code:c#}
+```C#
 namespace DemoWebApi.DemoData
 {
     public sealed class Constants
@@ -160,7 +160,7 @@ namespace DemoWebApi.DemoData.Another
         public double Y;
     }
 }
-{code:c#}
+```
 
 After running
 {{

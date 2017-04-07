@@ -1,7 +1,7 @@
 You might have some Web API functions that have object or dynamic object in POST or return, and you may not want to alter the function prototypes for strongly typed interfaces, for the time being and for some reasons. The CodeGen could accommodate such scenarios.
 
 Web API functions:
-{code:c#}
+```C#
         [HttpGet](HttpGet)
         [Route("AnonymousDynamic")](Route(_AnonymousDynamic_))
         public dynamic GetAnonymousDynamic()
@@ -43,10 +43,10 @@ Web API functions:
             return obj;
         }
 
-{code:c#} 
+```
 
 Client API C1. codes generated:
-{code:c#}
+```C#
         /// <summary>
         /// 
         /// GET api/SuperDemo/AnonymousDynamic
@@ -132,7 +132,7 @@ Client API C1. codes generated:
             var text = responseMessage.Content.ReadAsStringAsync().Result;
             return JsonConvert.DeserializeObject<Newtonsoft.Json.Linq.JObject>(text);
         }
-{code:c#}
+```
 
 Client API TypeScript codes generated:
 {code:javascript}

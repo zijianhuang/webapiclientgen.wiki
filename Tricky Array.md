@@ -33,11 +33,11 @@ With the client API generated, developers will see the correct data types in the
 
 In TypeScript, number[]()()[]()() is the same as Array<Array<number>> semantically and technically.  
 
-{code:c#}
+```C#
 public async Task<System.Int32[,](,)> GetInt2DAsync() ...
 
 public async Task<System.Int32[]()()[]()()> GetInt2DJaggedAsync()...
-{code:c#}
+```
 
 
 **Remarks:**

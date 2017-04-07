@@ -1,6 +1,6 @@
 Each generated client API class has an constructor of injecting a HttpClient instance and a base URI of the Web service.
 
-{code:c#}
+```C#
     public partial class SuperDemo
     {
         
@@ -27,7 +27,7 @@ Each generated client API class has an constructor of injecting a HttpClient ins
         }
 
 ...
-{code:c#}
+```
 
 This gives you to flexibility of initializing the HttpClient instance with proper credentials, typically with a bearer token. Generally 1 desktop application just needs 1 instance of HttpClient which well supports concurrent calls.
 

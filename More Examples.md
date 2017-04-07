@@ -2,7 +2,7 @@
 
 **Server side:**
 
-{code:c#}
+```C#
     [Authorize](Authorize)
     [RoutePrefix("api/Contacts")](RoutePrefix(_api_Contacts_))
     public class ContactsManagementController : ApiController
@@ -87,12 +87,12 @@
 
     }
 
-{code:c#}
+```
 
 
 **Generated client API codes:**
 
-{code:c#}
+```C#
     public partial class ContactsManagement
     {
         
@@ -283,7 +283,7 @@
         }
     }
 
-{code:c#}
+```
 
 
 The prototypes of clients API functions are logically identical to the prototypes of the Web Api controller functions, and the implementations are generated too so you don't need to write codes of the same design again and again.
@@ -291,7 +291,7 @@ The prototypes of clients API functions are logically identical to the prototype
 
 **Generated client data classes:**
 
-{code:c#}
+```C#
 [assembly: System.Runtime.Serialization.ContractNamespaceAttribute("http://fonlow.com/DemoData/2014/02", ClrNamespace="DemoWebApi.DemoData.Client")](assembly_-System.Runtime.Serialization.ContractNamespaceAttribute(_http___fonlow.com_DemoData_2014_02_,-ClrNamespace=_DemoWebApi.DemoData.Client_))
 
 namespace DemoWebApi.DemoData.Client
@@ -361,12 +361,12 @@ namespace DemoWebApi.DemoData.Client
             }
         }
 ...
-{code:c#}
+```
 
 
 **Client codes:**
 
-{code:c#}
+```C#
     [Collection("IISExpressAndDemoOwner")](Collection(_IISExpressAndDemoOwner_))
     public class ContactsManagementApiIntegration : IClassFixture<DemoOwnerHttpClientFixture>
     {
@@ -421,4 +421,4 @@ namespace DemoWebApi.DemoData.Client
             contactsApi.DeleteEntity(id);
         }
 
-{code:c#}
+```

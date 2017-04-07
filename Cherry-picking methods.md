@@ -19,7 +19,7 @@ For all classes, properties and fields
 
 And the options could be described by this enum type:
 
-{code:c#}
+```C#
     /// <summary>
     /// Flagged options for cherry picking in various development processes.
     /// </summary>
@@ -55,7 +55,7 @@ And the options could be described by this enum type:
         /// </summary>
         AspNet = 8,
     }
-{code:c#}
+```
 
 DataContract is the default option in POCO2TS.
 

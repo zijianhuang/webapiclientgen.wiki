@@ -26,9 +26,9 @@ If CamelCase=true, the TypeScript codes generated will conform to the camelCasin
 If CamelCase=false, no camelCasing will be carried out upon property names and function names.
 
 If CamelCase is not defined, WebApiClientGen will check whether 
-{code:c#}
+```C#
 GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.ContractResolver is Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver
-{code:c#}
+```
 If [CamelCasePropertyNamesContractResolver is in the pipeline](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi/App_Start/WebApiConfig.cs), camelCasing will be used. If not, no camelCasing transformation to TypeScript codes will be carried out.
 
 **Hint:**

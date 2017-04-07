@@ -34,7 +34,7 @@ The NuGet package will add 2 TS files to the ~/Scripts/ClientApi folder of the p
 
 Additionally, CodeGenController.cs is added to the project's Controllers folder. 
 
-{code:c#}
+```C#
 #if DEBUG  //This controller is not needed in production release, since the client API should be generated during development of the Web Api.
 ...
 
@@ -55,7 +55,7 @@ namespace Fonlow.WebApiClientGen
 ...
         }
     }
-{code:c#}
+```
 
 The CodeGenController should be available only during development in the debug build, since the client API should be generated once for each version of the Web API.
 
@@ -123,7 +123,7 @@ If you don't want to generate client API codes for jQuery or Angular 2, you may 
 
 The CodeGen generates strongly typed TypeScript interfaces from POCO classes according to "CherryPickingMethods" which is described in the doc comment below:
 
-{code:c#}
+```C#
     /// <summary>
     /// Flagged options for cherry picking in various development processes.
     /// </summary>
@@ -159,7 +159,7 @@ The CodeGen generates strongly typed TypeScript interfaces from POCO classes acc
         /// </summary>
         AspNet = 8,
     }
-{code:c#}
+```
 
 The default one is DataContract. And you may use any or combinations of methods.
 
