@@ -32,8 +32,8 @@ WebApiClientGen encourages only 1 instance of HttpClient in a client program, an
 
 1. Test cases for correctness of WebApiClientGen
 
-![](WebApiProxy v.s. WebApiClientGen_QTest.PNG)
-![](WebApiProxy v.s. WebApiClientGen_IntegrationTest.PNG)
-![](WebApiProxy v.s. WebApiClientGen_CodeDomTest.PNG)
+![](QTest.PNG)
+![](IntegrationTest.PNG)
+![](CodeDomTest.PNG)
 
 

@@ -4,9 +4,9 @@ Javascript and TypeScript basically support only single dimensional array. In or
 
 The Help Page generated gives some misleading info about multidimensional array, as of ASP.NET Web API 2.2.
 
-![](Tricky Array_WebApiArray.PNG)
+![](WebApiArray.PNG)
 
-![](Tricky Array_WebApiArray2.PNG)
+![](WebApiArray2.PNG)
 
 
 Obviously the data type in question is not "Collection of Integer", and there's apparently a bug in the Help Page generation. If developers code clients according to the Help Page without doc comment clarifying that, things may turn puzzling. 
