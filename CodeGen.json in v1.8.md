@@ -1,0 +1,16 @@
+{{
+{
+   "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
+   "ExcludedControllerNames": [
+       "DemoWebApi.Controllers.Account"
+   ],
+   "GenerateBothAsyncAndSync": true,
+   "TypeScriptFolder": "ClientApi",
+   "DataModelAssemblyNames": [
+       "DemoWebApi.DemoData", "DemoWebApi"
+   ],
+   "CherryPickingMethods": 1,
+   "CamelCase" :  true
+}
+
+}}
