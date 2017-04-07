@@ -5,7 +5,7 @@ If the Web front end developers are from C1. background, this is not a problem, 
 However, front-end developers from the other backgrounds might prefer the camel casing convention, and it is better to let the team decide what casing to use. Since version 1.7, WebApiClientGen optionally supports camelCasing when generating TypeScript codes. 
 
 In the CodeGen config:
-{code:javascript}
+```js
 {
     "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
     "ExcludedControllerNames": [
@@ -19,7 +19,7 @@ In the CodeGen config:
     "CherryPickingMethods": 1,
     "CamelCase" :  true
 }
-{code:javascript}
+```
 
 If CamelCase=true, the TypeScript codes generated will conform to the camelCasing convention of javascript.
 

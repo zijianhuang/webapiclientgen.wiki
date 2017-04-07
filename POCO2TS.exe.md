@@ -169,7 +169,7 @@ POCO2TS.exe demowebapi.demodata.dll TypeScriptDataModels.ts
 
 TypeScriptDataModels.ts will contain TypeScript interfaces:
 
-{code:javascript}
+```js
 namespace DemoWebApi_DemoData_Client {
     export enum AddressType {Postal, Residential}
 
@@ -216,7 +216,7 @@ namespace DemoWebApi_DemoData_Another_Client {
     }
 
 }
-{code:javascript}
+```
 
 POCO2TS.exe as a command line program by default will just process all classes decorated by DataContractAttribute and publish those members decorated by DataMemberAttribute. However, members of enum types will be all processed, regardless of EnumMemberAttribute.
 

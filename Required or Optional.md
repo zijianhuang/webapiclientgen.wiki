@@ -27,9 +27,9 @@ will be translated to client C1. codes:
 
 or client TypeScript codes:
 
-{code:javascript}
+```js
         Name: string;
-{code:javascript}
+```
 
 All public fields in a struct will be required in TypeScript interfaces generated. And in C1. codes generated, only public fields are supported, and the types of fields are expected to be primitive types or value types. WebApiClientGen presumes that you follow the general guidelines of [choosing between class and struct](https://msdn.microsoft.com/en-us/library/ms229017.aspx).
 

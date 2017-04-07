@@ -3,7 +3,7 @@
 
 Examples generated:
 
-{code:javascript}
+```js
 /// <reference path="../typings/jquery/jquery.d.ts" />
 /// <reference path="HttpClient.ts" />
 namespace DemoWebApi_DemoData_Client {
@@ -152,7 +152,7 @@ namespace DemoWebApi_Controllers_Client {
     }
 
 }
-{code:javascript}
+```
 
 [Limitations or Constraints of Generated TypeScript Codes](Limitations-or-Constraints-of-Generated-TypeScript-Codes)
 

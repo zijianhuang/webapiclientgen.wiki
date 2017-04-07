@@ -2,7 +2,7 @@ By default, the cherry-picking of data types is opt-in, so custom data types imp
 
 By default, the cherry-picking of Web API functions is opt-out, so all public functions of ApiController derived classes will be processed, except those declared in "ExcludedControllerNames".
 
-{code:javascript}
+```js
 {
     "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
     "ExcludedControllerNames": [
@@ -15,7 +15,7 @@ By default, the cherry-picking of Web API functions is opt-out, so all public fu
     ],
     "CherryPickingMethods": 1
 }
-{code:javascript}
+```
 
 WebApiClientGen encourages opt-in for cherry-picking data types. However, if you have large amount of data types to be exposed to the client side and you prefer opt-out, you may choose "NewtonsoftJson", "Serializable" (4), "AspNet" (8) or "All" (0) of CherryPickingMethods. Please note, overall only custom data types implemented in assemblies declared by "DataModelAssemblyNames" are included, and this is opt-in.
 

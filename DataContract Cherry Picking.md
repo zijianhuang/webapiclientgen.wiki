@@ -1,5 +1,5 @@
 Config:
-{code:javascript}
+```js
 {
     "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
     "ExcludedControllerNames": [
@@ -12,7 +12,7 @@ Config:
     ],
     "CherryPickingMethods": 1
 }
-{code:javascript]
+```
 
 
 Generated client data models:

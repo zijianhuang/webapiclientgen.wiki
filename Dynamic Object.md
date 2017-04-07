@@ -135,7 +135,7 @@ Client API C1. codes generated:
 ```
 
 Client API TypeScript codes generated:
-{code:javascript}
+```js
         /** 
          * GET api/SuperDemo/AnonymousDynamic
          * @return {any} 
@@ -160,10 +160,10 @@ Client API TypeScript codes generated:
         PostAnonymousObject(obj: any, callback: (data : any) => any){
             this.httpClient.post(encodeURI(this.baseUri + 'api/SuperDemo/AnonymousObject'), obj, callback, this.error, this.statusCode);
         }
-{code:javascript}
+```
 
 Client codes consuming the client API:
-{code:javascript}
+```js
 test("GetAnonymousDynamic", function (assert) {
     var done = assert.async();
     superDemoApi.GetAnonymousDynamic((data) => {
@@ -190,7 +190,7 @@ test("PostAnonymousObject", function (assert) {
         done();
     });
 });
-{code:javascript}
+```
 
 
 **Hints:**

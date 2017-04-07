@@ -13,7 +13,7 @@ Obviously the data type in question is not "Collection of Integer", and there's 
 
 With the client API generated, developers will see the correct data types in their end.
 
-{code:javascript}
+```js
         /** 
          * GET api/SuperDemo/int2d
          * @return {number[]()()[]()()} 
@@ -29,7 +29,7 @@ With the client API generated, developers will see the correct data types in the
         GetInt2DJagged(callback: (data : Array<Array<number>>) => any){
             this.httpClient.get(encodeURI(this.baseUri + 'api/SuperDemo/int2dJagged'), callback, this.error, this.statusCode);
         }
-{code:javascript}
+```
 
 In TypeScript, number[]()()[]()() is the same as Array<Array<number>> semantically and technically.  
 

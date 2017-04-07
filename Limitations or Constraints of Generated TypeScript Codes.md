@@ -20,7 +20,7 @@ Since Javascript is inherently a very dynamic language, the support for function
 
 The generated TypeScript codes will be:
 
-{code:javascript}
+```js
         Get(callback: (data : Array<string>) => any){
             this.httpClient.get('api/Values', callback, this.error, this.statusCode);
         }
@@ -28,5 +28,5 @@ The generated TypeScript codes will be:
         GetByIdAndName(id: number, name: string, callback: (data : string) => any){
             this.httpClient.get(encodeURI('api/Values/'+id+'?name='+name), callback, this.error, this.statusCode);
         }
-{code:javascript}
+```
 

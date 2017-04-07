@@ -223,7 +223,7 @@ C1. client API codes:
 
 TypeScript client API codes:
 
-{code:javascript}
+```js
         /** 
          * GET api/Tuple/Tuple7
          * @return {{Item1:string, Item2:string, Item3:string, Item4:string, Item5:string, Item6:number, Item7:number}} 
@@ -257,7 +257,7 @@ TypeScript client API codes:
         PostTuple8(tuple: {Item1:string, Item2:string, Item3:string, Item4:string, Item5:string, Item6:string, Item7:string, Rest:{Item1:string, Item2:string, Item3:string}}, callback: (data : string) => any){
             this.httpClient.post(encodeURI(this.baseUri + 'api/Tuple/Tuple8'), tuple, callback, this.error, this.statusCode);
         }
-{code:javascript}
+```
 
 
 **Remarks:**

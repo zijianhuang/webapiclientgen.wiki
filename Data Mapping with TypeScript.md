@@ -60,14 +60,14 @@ Such transportation and transformation are done by Newtonsoft.JSON which can rea
 
 ##1. TypeScript Client API
 IDictionary<K,V> and Dictionary<K,V> are translated into an indexer like 
-{code:javascript}
+```js
 {[id: string](id_-string): DemoWebApi_DemoData_Client.Person }
-{code:javascript}
+```
 
 KeyValuePair<K, V> is translated into a structure like
-{code:javascript}
+```js
 {Key: string, Value: DemoWebApi_DemoData_Client.Person }
-{code:javascript}
+```
 **Remarks:**
 In Javascript, the key of an indexer must be string.
 

@@ -79,7 +79,7 @@ Run the Web project in IDE with IIS Express. You have options of generating Type
 
 You then use Curl or Poster or any of your favorite client tools  to POST to http://localhost:10965/api/CodeGen, with content-type=application/json
 
-{code:javascript}
+```js
 {
     "ApiSelections": {
         "ExcludedControllerNames": [
@@ -102,7 +102,7 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
         "TypeScriptNG2Folder": "..\\DemoAngular2\\ClientApi"
     }
 }
-{code:javascript}
+```
 
 If ClientLibraryProjectFolderName is not defined, no C1. client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
 
