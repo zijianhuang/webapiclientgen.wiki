@@ -137,11 +137,11 @@ namespace DemoWebApi.DemoData
         public string BusinessNumberType { get; set; }
 
         [DataMember](DataMember)
-        public string[]()()[]()() TextMatrix
+        public string[][] TextMatrix
         { get; set; }
 
         [DataMember](DataMember)
-        public int[]()()()[]()()()[]()()() Int3D;
+        public int[][][] Int3D;
 
         [DataMember](DataMember)
         public IEnumerable<string> Lines;

@@ -2,7 +2,7 @@ While by default POCO2TS will do cherry picking according to DataContractAttribu
 
 When you run the program without any argument, you will get a simple help screen.
 
-{code:text}
+```
 Poco2Ts.exe generates TypeScript data model interfaces from POCO classes.
 Example:
 For classes decorated by DataContractAttribute:
@@ -15,7 +15,7 @@ For public classes, properties and properties,  and use System.ComponentModel.Da
   Fonlow.Poco2Ts.exe MyAssemblyWithPOCO.dll MyOutputTS.ts /8
 For all classes, properties and fields
   Fonlow.Poco2Ts.exe MyAssemblyWithPOCO.dll MyOutputTS.ts /0
-{code:text}
+```
 
 And the options could be described by this enum type:
 

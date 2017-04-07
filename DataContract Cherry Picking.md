@@ -277,11 +277,11 @@ namespace DemoWebApi.DemoData.Client
         
         private string _BusinessNumberType;
         
-        private string[]()()[]()() _TextMatrix;
+        private string[][] _TextMatrix;
         
-        private int[]()()[]()() _Int2DJagged;
+        private int[][] _Int2DJagged;
         
-        private int[,](,) _Int2D;
+        private int[,] _Int2D;
         
         private string[]() _Lines;
         
@@ -309,7 +309,7 @@ namespace DemoWebApi.DemoData.Client
             }
         }
         
-        public string[]()()[]()() TextMatrix
+        public string[][] TextMatrix
         {
             get
             {
@@ -321,7 +321,7 @@ namespace DemoWebApi.DemoData.Client
             }
         }
         
-        public int[]()()[]()() Int2DJagged
+        public int[][] Int2DJagged
         {
             get
             {
@@ -333,7 +333,7 @@ namespace DemoWebApi.DemoData.Client
             }
         }
         
-        public int[,](,) Int2D
+        public int[,] Int2D
         {
             get
             {

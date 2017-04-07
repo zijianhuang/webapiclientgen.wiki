@@ -9,7 +9,7 @@ There's not yet TypeScriptCodeProvider in .NET Framework from Microsoft. While J
 
 **Supported CodeDOM classes**
 
-{code:text}
+```
 CodeArgumentReferenceExpression
 CodeArrayCreateExpression
 CodeArrayIndexerExpression
@@ -46,7 +46,7 @@ CodeTypeReferenceExpression
 CodeVariableDeclarationStatement
 CodeVariableReferenceExpression
 
-{code:text}
+```
 
 Fonlow.TypeScriptCodeDom.TypeScriptCodeProvider supports major TypeScript language features, good enough for generate data models and strongly typed client API codes. Only a [small portion of CodeObject derived classes](small-portion-of-CodeObject-derived-classes) are not supported.
 

@@ -16,9 +16,9 @@ With the client API generated, developers will see the correct data types in the
 ```js
         /** 
          * GET api/SuperDemo/int2d
-         * @return {number[]()()[]()()} 
+         * @return {number[][]} 
          */
-        GetInt2D(callback: (data : number[]()()[]()()) => any){
+        GetInt2D(callback: (data : number[][]) => any){
             this.httpClient.get(encodeURI(this.baseUri + 'api/SuperDemo/int2d'), callback, this.error, this.statusCode);
         }
 
@@ -31,12 +31,12 @@ With the client API generated, developers will see the correct data types in the
         }
 ```
 
-In TypeScript, number[]()()[]()() is the same as Array<Array<number>> semantically and technically.  
+In TypeScript, number[][] is the same as Array<Array<number>> semantically and technically.  
 
 ```C#
-public async Task<System.Int32[,](,)> GetInt2DAsync() ...
+public async Task<System.Int32[,]> GetInt2DAsync() ...
 
-public async Task<System.Int32[]()()[]()()> GetInt2DJaggedAsync()...
+public async Task<System.Int32[][]> GetInt2DJaggedAsync()...
 ```
 
 

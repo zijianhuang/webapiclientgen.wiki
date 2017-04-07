@@ -4,7 +4,7 @@ POCO2TS.exe is a [simple command line program utilizing Fonlow.Poco2Ts.dll](http
 If in your development process you would prefer to generate TypeScript codes through Powershell scripts or some in-process execution of your own applications, such as some MS Build components, you may consider calling API functions listed below.  
 
 
-{code:text}
+```
 public static void Walk(string assemblyFilePath, string tsFilePath, Fonlow.Poco2Ts.CherryPickingMethods methods)
     Member of Fonlow.Poco2Ts.PocoAssemblyFileWalker
 
@@ -40,6 +40,6 @@ public void WriteTsCode(System.IO.TextWriter writer)
 
 Summary:
 Save TypeScript codes generated into a TextWriter.
-{code:text}
+```
 
 And Fonlow.Poco2Ts.dll is also used in ClientApiGen, so the TypeScript data interfaces are concatenated with client API codes generated.
