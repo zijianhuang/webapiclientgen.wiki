@@ -1,4 +1,4 @@
-{{
+```js
 {
    "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
    "ExcludedControllerNames": [
@@ -13,4 +13,4 @@
    "CamelCase" :  true
 }
 
-}}
+```

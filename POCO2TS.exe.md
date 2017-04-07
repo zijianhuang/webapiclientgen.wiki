@@ -163,9 +163,9 @@ namespace DemoWebApi.DemoData.Another
 ```
 
 After running
-{{
+```
 POCO2TS.exe demowebapi.demodata.dll TypeScriptDataModels.ts
-}}
+```
 
 TypeScriptDataModels.ts will contain TypeScript interfaces:
 
