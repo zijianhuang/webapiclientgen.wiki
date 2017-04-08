@@ -29,7 +29,7 @@ If CamelCase is not defined, WebApiClientGen will check whether
 ```C#
 GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.ContractResolver is Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver
 ```
-If [CamelCasePropertyNamesContractResolver is in the pipeline](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi/App_Start/WebApiConfig.cs), camelCasing will be used. If not, no camelCasing transformation to TypeScript codes will be carried out.
+If [CamelCasePropertyNamesContractResolver is in the pipeline](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi/App_Start/WebApiConfig.cs), camelCasing will be used. If not, no camelCasing transformation to TypeScript codes will be carried out.
 
 **Hint:**
 The data binding of Web API through JSON objects and JSON.NET is case insensitive during deserialization.

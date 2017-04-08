@@ -1,5 +1,5 @@
 
-[Getting Started](https://webapiclientgen.codeplex.com/wikipage?title=Getting%20Started&referringTitle=Documentation)
+[Getting Started](Documentation.md)
 
 Examples generated:
 

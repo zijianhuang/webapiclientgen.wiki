@@ -1,5 +1,5 @@
 1. Fonlow.Poco2Ts API
-POCO2TS.exe is a [simple command line program utilizing Fonlow.Poco2Ts.dll](https://webapiclientgen.codeplex.com/SourceControl/latest#Poco2Ts/Program.cs).
+POCO2TS.exe is a [simple command line program utilizing Fonlow.Poco2Ts.dll](https://github.com/zijianhuang/webapiclientgen/blob/master/Poco2Ts/Program.cs).
 
 If in your development process you would prefer to generate TypeScript codes through Powershell scripts or some in-process execution of your own applications, such as some MS Build components, you may consider calling API functions listed below.  
 

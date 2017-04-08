@@ -1,7 +1,7 @@
 Strongly Typed Client API Generators generate strongly typed client API in C1. codes and TypeScript codes. You may then provide or publish either the generated source codes or the compiled client API libraries to other developers for developing client programs.
 
 This project provides these products:
-1. [Code generator for strongly typed client API in C#](https://webapiclientgen.codeplex.com/wikipage?title=Getting%20Started&referringTitle=Documentation) supporting desktop, Universal Windows, Android and iOS.
+1. [Code generator for strongly typed client API in C#](Documentation) supporting desktop, Universal Windows, Android and iOS.
 1. [Code generator for strongly typed client API in TypeScript](Code-generator-for-strongly-typed-client-API-in-TypeScript) for jQuery and Angular 2.
 1. [TypeScript CodeDOM](TypeScript-CodeDOM), a CodeDOM component for TypeScript, derived from CodeDOM of .NET Framework.
 1. [POCO2TS.exe](POCO2TS.exe), a command line program that generates TypsScript interfaces from POCO classes.
@@ -9,12 +9,12 @@ This project provides these products:
 
 # Examples
 
-1. [POCO classes](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi.DemoData/Entities.cs)
-1. [Web API](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi/Controllers/EntitiesController.cs)
-1. [Generated client API C1. codes](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi.ClientApi/WebApiClientAuto.cs)
-1. [Client codes using the generated library in C#](https://webapiclientgen.codeplex.com/SourceControl/latest#Tests/IntegrationTests/EntitiesApiIntegration.cs)
-1. [Generated client data models and API in TypeScript for jQuery](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi/Scripts/ClientApi/WebApiClientAuto.ts) and [for Angular 2](http://webapiclientgen.codeplex.com/SourceControl/latest#DemoAngular2/clientapi/WebApiNG2ClientAuto.ts)
-1. [Client codes using the generated library in TypeScript](https://webapiclientgen.codeplex.com/SourceControl/latest#DemoWebApi/Scripts/tests/demo.tests.ts)
+1. [POCO classes](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi.DemoData/Entities.cs)
+1. [Web API](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi/Controllers/EntitiesController.cs)
+1. [Generated client API C1. codes](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi.ClientApi/WebApiClientAuto.cs)
+1. [Client codes using the generated library in C#](https://github.com/zijianhuang/webapiclientgen/blob/master/Tests/IntegrationTests/EntitiesApiIntegration.cs)
+1. [Generated client data models and API in TypeScript for jQuery](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi/Scripts/ClientApi/WebApiClientAuto.ts) and [for Angular 2](https://github.com/zijianhuang/webapiclientgen/tree/master/DemoAngular2/clientapi/WebApiNG2ClientAuto.ts)
+1. [Client codes using the generated library in TypeScript](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi/Scripts/tests/demo.tests.ts)
 
 
 # Concepts
