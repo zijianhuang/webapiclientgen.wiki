@@ -6,10 +6,12 @@ You might need some well defined complexity (design patterns and guidelines) to 
 
 If you have the following views/habits/preferences of designing Web API applications, you may find it is easier to use this code generator.
 
-#1. Keep the Web API project as thin as possible
+## Keep the Web API project as thin as possible
+
 Web services, SOAP base or RESTful are generally just a transportation for delivering server side API to the client side. It is good for team work and testing to put most if not all the business logic into the model assemblies rather than in the Web API project.
 
-#1. Keep Plain Old Data classes in some dedicated assemblies
+## Keep Plain Old Data classes in some dedicated assemblies
+
 Even if you are not developing a WCF application but Web API, decorating some classes with DataContractAttribute may have the following benefits:
 1. Declare/document your intention of exposing some classes to the outside worlds, and expose class properties of client only concerns.
 1. DataContract serialization is cleaner than XML serialization for POD in .NET, and the client proxy classes generated are less verbose.
@@ -17,7 +19,9 @@ Even if you are not developing a WCF application but Web API, decorating some cl
 1. Easy for code reuse at the component/assembly level.
 
 **Hints:**
+
 While using DataContractAttribute is highly recommended, however, if you have already been using JsonObjectAttribute of Newtonsoft.Json, the CodeGen could take care of it as well for cherry-picking.
 
 **Remarks**
+
 With adequate separation of concerns and component designs, the Visual Studio IDE will be working faster and more reliable during design time, especially when you are using a lot cshtml or vbhtml. 

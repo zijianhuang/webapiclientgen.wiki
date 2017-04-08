@@ -34,19 +34,19 @@ or client TypeScript codes:
 All public fields in a struct will be required in TypeScript interfaces generated. And in C1. codes generated, only public fields are supported, and the types of fields are expected to be primitive types or value types. WebApiClientGen presumes that you follow the general guidelines of [choosing between class and struct](https://msdn.microsoft.com/en-us/library/ms229017.aspx).
 
 
-#1. Client side validation 
+## Client side validation 
 
-##1. With TypeScript
+### With TypeScript
 A decent TypeScript editor will give you some warning if you don't assign a required field during design time. Please note, javascript runtime does not check this kind of data constraints.
 
-##1. With C#
+### With C#
 WPF client program may [honor RequiredAttribute](http://www.codeproject.com/Articles/97564/Attributes-based-Validation-in-a-WPF-MVVM-Applicat), and validate at runtime.
 
 
 **Remarks:**
 Client side validation against required fields/properties is more of UX concern rather than data integrity concern. To ensure data integrity, the validation should be done at the service side as well.
 
-#1. Service side validation against required fields/properties
+## Service side validation against required fields/properties
 ASP.NET MVC and Web API do not check DataContractAttribute and DataMemberAttribute, while WebApiClientGen uses these attributes for the opt-in approach of cherry-picking, and Newtonsoft JSON does handle these attributes well.
 
 Either  _DataMember(IsRequired =true)_ or _System.ComponentModel.DataAnnotations.Required_ at the service side will result in a client field required. However, whether the validation at the service side will be triggered depends on 2 conditions:

@@ -25,7 +25,7 @@ With WebApiClientGen, the client function prototypes generated are almost identi
 WebApiClientGen encourages only 1 instance of HttpClient in a client program, and there's no need to frequently dispose HttpClient instances. An instance of HttpClient may be consider as a Web browser but without UI.
 
 
-#1. Limitation of WebApiProxy
+## Limitation of WebApiProxy
 
 1. The client proxy functions generated are not really strongly typed, and you as a client programmer still have to write codes to digest the http response message.
 1. It allows only one client namespace which may become inadequate when you may have large amount of POD classes, some of which may shared the same name but in different namespaces in the server side. 

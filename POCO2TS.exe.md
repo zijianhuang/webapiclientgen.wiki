@@ -1,6 +1,6 @@
 Poco2Ts.exe generates TypeScript data  model interfaces from POCO classes decorated by DataContractAttribute, JsonObjectAttribute and SerializableAttribute etc.
 
-1. Getting Started
+# Getting Started
 You have POCO classes in assembly DemoWebApi.DemoData.dll, which are decorated by DataContractAttribute, to be used for data models, WCF, Entity Framework Code First and serialization with XML or JSON.
 
 ```C#
@@ -228,12 +228,12 @@ Foreign keys in Code First generally should not be exposed to client programs, a
 **Hints:**
 * NewtonSoft.Json is used by default in ASP.NET MVC and Web API for JSON serialization, and NewtonSoft.Json takes care of DataContractAttribute. Thus, using DataContractAttribute for cherry-picking of POCO classes make the integration of the frontend and the Web API more seamless.
 
-#1. Cherry-picking
+## Cherry-picking
 While your assembly may contain a lot public classes, you may just want to expose a portion to client programs. POCO2TS supports cherry-picking through data annotations with popular attributes like DataContractAttribute and JsonObjectAttribute etc. Please find out more in [Cherry-picking methods](Cherry-picking-methods).
 
 Please check **[Data Mapping with TypeScript](Data-Mapping-with-TypeScript)**.
 
-#1. XSD to TypeScript interfaces
+## XSD to TypeScript interfaces
 Some vendors of Web sites/services may provide XSD files defining plain old data types, you may actually use POCO2TS.exe to generate TypeScript interfaces.
 
 Steps:

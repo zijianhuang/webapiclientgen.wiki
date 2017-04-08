@@ -1,4 +1,4 @@
-1. Examples
+# Examples
 
 **Server side:**
 

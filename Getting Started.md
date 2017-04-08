@@ -1,16 +1,16 @@
-1. Before Getting Started
+# Before Getting Started
 
-#1. All custom complex types exposed in the API should be decorated by DataContractAttribute or JsonObjectAttribute
+## All custom complex types exposed in the API should be decorated by DataContractAttribute or JsonObjectAttribute
 
-##1. For .NET Client API
+### For .NET Client API
 The service CLR namespaces will be translated to client namespaces through appending ".Client" as suffix. For example, namespace My.Name.space will be translated to {"My.Name.space.Client"}.
 
-##1. For TypeScript Client API
+### For TypeScript Client API
 While ASP.NET MVC and Web API use NewtonSoft.Json for JSON applications, NewtonSoft.Json can [handle well POCO classes decorated by DataContractAttribute](http://www.newtonsoft.com/json/help/html/serializationattributes.htm).
 
 The CLR namespaces will be translated to TypeScript namespaces through replacing dot with underscore and adding "Client" as suffix. For example, namespace My.Name.space will be translated to {"My_Name_space_Client"}.
 
-##1. Enable Doc Comments of Web API
+### Enable Doc Comments of Web API
 
 In C:\YourWebSlnPath\Your.WebApi\Areas\HelpPage\App_Start\HelpPageConfig.cs, there is such line:
 
@@ -30,7 +30,7 @@ In the Build tab of the project Properties page, check Output/XML Document File 
 1. Getting Started
 
 
-#1. Step 0: Install [NuGet package WebApiClientGen](https://www.nuget.org/packages/Fonlow.WebApiClientGen/) to the Web MVC/API project.
+## Step 0: Install [NuGet package WebApiClientGen](https://www.nuget.org/packages/Fonlow.WebApiClientGen/) to the Web MVC/API project.
 
 The installation will also install dependent NuGet packages Fonlow.TypeScriptCodeDOM and Fonlow.Poco2Ts to the project references. 
 
@@ -67,7 +67,7 @@ The CodeGenController should be available only during development in the debug b
 **Remarks**
 CodeGenController is installed in YourMvcOrWebApiProject/Controllers, even though the scaffolding of a MVC project has folder API for derived classes of ApiController. 
 
-#1. Step 1: Create the .NET client API project (optional)
+## Step 1: Create the .NET client API project (optional)
 This step is not needed if you don't expect any client program coded on .NET Framework.
 
 Ensure the following packages are referenced:
@@ -77,7 +77,7 @@ Ensure the following packages are referenced:
 1. System.ServiceModel
 1. System.ComponentModel.DataAnnotations
 
-#1. Step 2: Run the DEBUG build of the Web API project to trigger the generation of client API codes
+## Step 2: Run the DEBUG build of the Web API project to trigger the generation of client API codes
 
 Run the Web project in IDE with IIS Express. You have options of generating TypeScript client API codes, or C1. client API codes, or both.
 
@@ -110,14 +110,14 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 
 If ClientLibraryProjectFolderName is not defined, no C1. client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
 
-##1. For .NET client API
+### For .NET client API
 "ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
 
 "ExcludedControllerNames" is a list of fully qualified controller names that are not exposed to the client API. There may be some API controllers are for Web browsers only, so you don't want them to be exposed to .NET client API.
 
 "GenerateBothAsyncAndSync" indicates whether to generate both async functions and sync functions. By default, if not defined, the code gen will generate only async functions.
 
-##1. For TypeScript client API
+### For TypeScript client API
 
 "TypeScriptJQFolder" is an absolute path or relative path to the Web API project. By default, it should has value "Scripts\\ClientApi" so the CodeGen will save the generated client API codes here in the root folder of your Web API project, while the NuGet package had already copied some scaffolding TypeScript codes: HttpClient.ts that the generated codes depend on. If you don't want to deliver client API codes in your Web API deployment, you may simply copy/move the ClientApi folder to elsewhere along with HttpClient.ts. And just make sure your Web API support cross site scripting if you prefer such separation.
 
@@ -167,15 +167,15 @@ The CodeGen generates strongly typed TypeScript interfaces from POCO classes acc
 
 The default one is DataContract. And you may use any or combinations of methods.
 
-1. Publish client API libraries
+# Publish client API libraries
 
-#1. Build the client API project (Optional)
+## Build the client API project (Optional)
 This step is not needed if you don't expect any client program coded on .NET Framework, or you would prefer to distribute the generated CS file.
 
-#1. Internal usages
+## Internal usages
 The TypeScript file WebApiClientAuto.ts generated in ~Scripts/ClientApi is linked to your MVC/Web API project by default, thus it will be usable immediately in Visual Studio IDE at design time, and will be compiled into Javascript at compile time.
 
-#1. External usages
+## External usages
 If you intend to let developers outside use the Web API, you may publish the client API source codes or the assembly in your Website every time you introduce breaking changes to the interfaces of the Web API.
 
 Major Web services vendors like Google and Amazon typically publish both the API documents and the  client API libraries for major programming languages.

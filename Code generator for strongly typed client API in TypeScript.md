@@ -1,5 +1,5 @@
 
-[Getting Started](Documentation.md)
+[Getting Started](Documentation)
 
 Examples generated:
 

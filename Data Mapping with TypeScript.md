@@ -1,6 +1,6 @@
-1. Data Types Mapping
+# Data Types Mapping
 
-#1. Simple Types
+## Simple Types
 The following code snippet may illustrate the mapping between .NET simple types and TypeScript types.
 ```C#
         static readonly Dictionary<string, string> typeMap = new Dictionary<string, string>()
@@ -28,7 +28,7 @@ The following code snippet may illustrate the mapping between .NET simple types 
         };
 ```
 
-#1. Array
+## Array
 In addition to CLR array, the types illustrated in the following code snippet are translated into TypeScript array.
 
 ```C#
@@ -49,16 +49,16 @@ In addition to CLR array, the types illustrated in the following code snippet ar
 **Hints:**
 Since Javascript supports only single dimensional array, this article "[Tricky Array](Tricky-Array)" may help you to deal with multidimensional array.
 
-#1. Dictionary and KeyValuePair
+## Dictionary and KeyValuePair
 A dictionary is based on a hash table available only at run time, and it is generally impossible to transport a hash table over wire. However, common practices are to transport the key / value pairs in a list, and it is up to the client programs to decide whether to reassemble the list into a dictionary, or just use the list through indexer. 
 
-##1. .NET Client API
+### .NET Client API
 IDictionary<K,V> and Dictionary<K,V> are translated into Dictionary<ClientK, ClientV>.
 
 **Remarks:**
 Such transportation and transformation are done by Newtonsoft.JSON which can reassemble the key / value pairs into a dictionary.
 
-##1. TypeScript Client API
+### TypeScript Client API
 IDictionary<K,V> and Dictionary<K,V> are translated into an indexer like 
 ```js
 {[id: string](id_-string): DemoWebApi_DemoData_Client.Person }
@@ -71,7 +71,7 @@ KeyValuePair<K, V> is translated into a structure like
 **Remarks:**
 In Javascript, the key of an indexer must be string.
 
-#1. Nullable or Required
+## Nullable or Required
 By default, all members generated in a TypeScript interface are optional, unless the members in the .NET classes are decorated with one of the following:
 ```C#
 [DataMember(IsRequired =true)](DataMember(IsRequired-=true))

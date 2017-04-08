@@ -17,7 +17,7 @@ If you need to utilize these CodeDOM features for generating TypeScript codes, p
 1. Nested CodeTypeDeclaration
 1. CodeTypeConstructor. Static constructor could has another approach as described in https://github.com/Microsoft/TypeScript/issues/265
 
-#1. Events
+## Events
 1. CodeEventReferenceExpression
 1. CodeAttachEventStatement
 1. CodeRemoveEventStatement
