@@ -44,6 +44,7 @@ WPF client program may [honor RequiredAttribute](http://www.codeproject.com/Arti
 
 
 **Remarks:**
+
 Client side validation against required fields/properties is more of UX concern rather than data integrity concern. To ensure data integrity, the validation should be done at the service side as well.
 
 ## Service side validation against required fields/properties

@@ -32,9 +32,11 @@ GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.Co
 If [CamelCasePropertyNamesContractResolver is in the pipeline](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi/App_Start/WebApiConfig.cs), camelCasing will be used. If not, no camelCasing transformation to TypeScript codes will be carried out.
 
 **Hint:**
+
 The data binding of Web API through JSON objects and JSON.NET is case insensitive during deserialization.
 
 **Remarks:**
+
 If you have been using WebApiClientGen prior to version 1.7, your existing applications won't be broken, and you may continue to use PascalCasing in your TypeScript codes. However, if you decide to use camelCasing from now on, you will have to modify your TypeScript client codes, because the design time validation and compile time validation are case sensitive. 
 
 

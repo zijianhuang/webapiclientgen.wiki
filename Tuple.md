@@ -261,6 +261,7 @@ TypeScript client API codes:
 
 
 **Remarks:**
+
 {{JsonConvert.DeserializeObject<T>(...)}} and {{ResponseMessage.Content.ReadAsAsync<T>(...)}} could handle well Tuple without injecting DefaultContractResolver in class WebApiConfig. However, because the serialized data has "m_" prefix for each member property of tuple, the TypeScrip codes will have to access each member with the "m_" prefix as well. Since version 1.5, WebApiClientGen uses JsonSerializer and stream to deserialize tuples as well as other data types.
 
 

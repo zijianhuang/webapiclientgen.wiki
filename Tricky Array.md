@@ -41,4 +41,5 @@ public async Task<System.Int32[][]> GetInt2DJaggedAsync()...
 
 
 **Remarks:**
+
 In .NET, a jagged array is faster than a multidimensional array. And Web API data binding handles well the transformation between jagged array and multidimensional array. 

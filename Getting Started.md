@@ -65,6 +65,7 @@ The CodeGenController should be available only during development in the debug b
 
 
 **Remarks**
+
 CodeGenController is installed in YourMvcOrWebApiProject/Controllers, even though the scaffolding of a MVC project has folder API for derived classes of ApiController. 
 
 ## Step 1: Create the .NET client API project (optional)
@@ -181,15 +182,18 @@ If you intend to let developers outside use the Web API, you may publish the cli
 Major Web services vendors like Google and Amazon typically publish both the API documents and the  client API libraries for major programming languages.
 
 **References:**
+
 * [https://developers.google.com/adsense/management/libraries](https://developers.google.com/adsense/management/libraries)
 * [https://developers.google.com/adsense/management/v1.4/reference/index](https://developers.google.com/adsense/management/v1.4/reference/index)
 * [https://aws.amazon.com/sdk-for-net/](https://aws.amazon.com/sdk-for-net/)
 * [http://docs.aws.amazon.com/AmazonS3/latest/API/APIRest.html](http://docs.aws.amazon.com/AmazonS3/latest/API/APIRest.html)
 
 **Remarks**
+
 Since Javascript supports only single dimensional array, this article "[Tricky Array](Tricky-Array)" may help you to deal with multidimensional array in Web API.
 
 **Hints**
+
 [Help Pages and Strongly Typed Client API](Help-Pages-and-Strongly-Typed-Client-API) describes how to make doc comments of API controller available to the client API codes generated. 
 
 Crafting some batch files may automate the steps above at some degree. For more details, you may download the whole VS solution of this open source project and inspect those batch files included in VS projects. And it is recommended to make the client API library be strong named, if you decide to publish the assembly only, since some client programmers may have their client programs strong named.

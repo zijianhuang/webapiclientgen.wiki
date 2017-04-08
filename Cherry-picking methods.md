@@ -63,5 +63,6 @@ So if you somehow have some classes decorated by DataContractAttribute and other
 
 
 **Remarks**
+
 While POCO2TS.exe can handle Newtonsoft.Json attributes, it does not have static binding with Newtonsoft.Json. It is your data model assembly has binding with Newtonsoft.Json.dll. When you use the NewtonsoftJson option, [.NET runtime will try to locate it](https://msdn.microsoft.com/en-us/library/yx7xezcf%28v=vs.110%29.aspx). If the runtime fails to locate it, POCO2TS will resolve through checking the folder where the data model assembly is located. This resolution is also useful when your data model assembly has dependency on the other data model assembly.
 

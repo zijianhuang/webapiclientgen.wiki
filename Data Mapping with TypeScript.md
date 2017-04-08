@@ -47,18 +47,22 @@ In addition to CLR array, the types illustrated in the following code snippet ar
 ```
 
 **Hints:**
+
 Since Javascript supports only single dimensional array, this article "[Tricky Array](Tricky-Array)" may help you to deal with multidimensional array.
 
 ## Dictionary and KeyValuePair
 A dictionary is based on a hash table available only at run time, and it is generally impossible to transport a hash table over wire. However, common practices are to transport the key / value pairs in a list, and it is up to the client programs to decide whether to reassemble the list into a dictionary, or just use the list through indexer. 
 
 ### .NET Client API
+
 IDictionary<K,V> and Dictionary<K,V> are translated into Dictionary<ClientK, ClientV>.
 
 **Remarks:**
+
 Such transportation and transformation are done by Newtonsoft.JSON which can reassemble the key / value pairs into a dictionary.
 
 ### TypeScript Client API
+
 IDictionary<K,V> and Dictionary<K,V> are translated into an indexer like 
 ```js
 {[id: string](id_-string): DemoWebApi_DemoData_Client.Person }
@@ -69,9 +73,11 @@ KeyValuePair<K, V> is translated into a structure like
 {Key: string, Value: DemoWebApi_DemoData_Client.Person }
 ```
 **Remarks:**
+
 In Javascript, the key of an indexer must be string.
 
 ## Nullable or Required
+
 By default, all members generated in a TypeScript interface are optional, unless the members in the .NET classes are decorated with one of the following:
 ```C#
 [DataMember(IsRequired =true)](DataMember(IsRequired-=true))

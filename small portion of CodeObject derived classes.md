@@ -6,6 +6,7 @@
 1. CodeMemberMethod.TypeParameters
 
 **Remarks:**
+
 If you need to utilize these CodeDOM features for generating TypeScript codes, please raise some [issues](https://github.com/zijianhuang/webapiclientgen/issues) or vote existing ones. Alternatively you may download the source codes and add the feature needed. For quick fix, you may just use CodeSnippetExpression or CodeSnippetStatement.
 
 1. CodeDOM features not applicable to TypeScript

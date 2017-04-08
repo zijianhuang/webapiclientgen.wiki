@@ -26,6 +26,7 @@ When "AspNet" or "All" is selected, all data members will be exposed to the clie
 Please refer to [examples of cherry picking](examples-of-cherry-picking).
 
 **Remarks:**
+
 ASP.NET MVC / Web API Help Page has such logic as illustrated in the code snippet below.
 
 ```C#
