@@ -1,4 +1,3 @@
-
 * [Recommended Practices](Recommended-Practices)
 * **[Getting Started](Getting-Started)**
 * [Using the Client API](Using-the-Client-API)
@@ -17,4 +16,3 @@
 * [Compare with TypeLITE and TypeWriter](Compare-with-TypeLITE-and-TypeWriter)
 * [Good References](Good-References)
 * [Good References with TS](Good-References-with-TS)
-

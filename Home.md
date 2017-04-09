@@ -1,6 +1,6 @@
-Strongly Typed Client API Generators generate strongly typed client API in C1. codes and TypeScript codes. You may then provide or publish either the generated source codes or the compiled client API libraries to other developers for developing client programs.
+Strongly Typed Client API Generators generate strongly typed client API in C# codes and TypeScript codes. You may then provide or publish either the generated source codes or the compiled client API libraries to other developers for developing client programs.
 
-This project provides these products:
+This project delivers these products:
 1. [Code generator for strongly typed client API in C#](Documentation) supporting desktop, Universal Windows, Android and iOS.
 1. [Code generator for strongly typed client API in TypeScript](Code-generator-for-strongly-typed-client-API-in-TypeScript) for jQuery and Angular 2.
 1. [TypeScript CodeDOM](TypeScript-CodeDOM), a CodeDOM component for TypeScript, derived from CodeDOM of .NET Framework.
@@ -65,7 +65,7 @@ In these scenarios, the code generators may not be for you:
 **TypeScript client side:**
 1. TypeScript compiler
 1. jQuery
-1. Angular 2 and its dependencies in node_modules supported by Node.js and npm.
+1. Angular 2/4 and its dependencies in node_modules supported by Node.js and npm.
 
 
 
