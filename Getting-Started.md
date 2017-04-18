@@ -26,8 +26,9 @@ config.SetDocumentationProvider(new XmlDocumentationProvider(HttpContext.Current
 
 In the Build tab of the project Properties page, check Output/XML Document File and set "bin\Your.WebApi.xml", while the the output path is "bin\" by default.
 
+If you have other assemblies for data models, you may do the same to ensure doc comments to be generated and copied over to the client API.
 
-1. Getting Started
+# Getting Started
 
 
 ## Step 0: Install [NuGet package WebApiClientGen](https://www.nuget.org/packages/Fonlow.WebApiClientGen/) to the Web MVC/API project.
