@@ -47,6 +47,7 @@ In these scenarios, the code generators may not be for you:
 1. Your Web API is for AJAX Web applications which do not use TypeScript during development, even though the javascript files compiled from the generated TypeScript codes are usable in traditional Javascript development.
 1. You bill through LoC or hours and you don't mind doing repetitive tasks of constructing client codes.
 1. Your Web API functions are not strongly typed in the function prototypes, for example dealing with only IHttpActionResult, documents and stream.
+1. You want the client programming cares more about or take advantages of REST or "Hypermedia as The Engine of Application State" (HATEOAS) because your domains may be better to be presented as resources and states.
 
 
 # Prerequisites
