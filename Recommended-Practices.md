@@ -24,4 +24,4 @@ While using DataContractAttribute is highly recommended, however, if you have al
 
 **Remarks**
 
-With adequate separation of concerns and component designs, the Visual Studio IDE will be working faster and more reliable during design time, especially when you are using a lot cshtml or vbhtml. 
+ASP.NET Web API is Microsoft's answer to the popularity of RESTful Web services. However, you could use Web API to build RESTful or RPC Web services. WebApiClientGen provides a higher abstraction for client programming, staying out a little bit off common debates/arguments/thinking of pros and cons between REST and RPC. If you construct your codebase properly, you could easily provide JSON-RPC, RESTful, HAL and SOAP Web services on the same codebase. 
