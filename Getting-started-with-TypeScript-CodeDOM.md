@@ -6,5 +6,4 @@ Examples:
 1. [CodeTypeDeclaration](https://github.com/zijianhuang/webapiclientgen/blob/master/Tests/TypeScriptCodeDomTests/TsTypes.cs)
 1. [Generate interfaces from POCO classes](https://github.com/zijianhuang/webapiclientgen/blob/master/Fonlow.Poco2Ts/TsPodGen.cs)
 
-Fonlow.TypeScriptCodeDom is [available in NuGet](https://www.nuget.org/packages/Fonlow.TypeScriptCodeDOM), while the first application is POCO2TS.exe available in [DOWNLOADS](https://webapiclientgen.codeplex.com/releases).
 
