@@ -2,12 +2,13 @@
 
 TypeLITE provides a set of API, and you may do cherry picking through decorating classes with [TsClassAttribute or TypeLITE fluent API](http://type.litesolutions.net/Tutorials) in order to generate TypeScript interfaces
 
-TypeWriter provides a Visual Studio Extension that [tracks C1. classes matching some filters defined in a template, and the extension will generate TypeScript classes](http://frhagn.github.io/Typewriter/pages/getting-started.html) automatically whenever you modify filtered POCO classes.
+TypeWriter provides a Visual Studio Extension that [tracks C# classes matching some filters defined in a template, and the extension will generate TypeScript classes](http://frhagn.github.io/Typewriter/pages/getting-started.html) automatically whenever you modify filtered POCO classes.
 
 POCO2TS.exe generates TypeScript interfaces from POCO classes implemented in an assembly. The creation and update of TypeScript codes are generate done through a batch file. And the core component Fonlow.Poco2Ts is used in clientapigen, so the TypeScipe data interfaces are used together with client API codes generated. 
 
 
-|| Feature / Product || POCO2TS || TypeLITE || TypeWriter ||
+| Feature / Product | POCO2TS | TypeLITE | TypeWriter |
+| ----------------- | ------- | -------- | ---------- |
 | Basic output | interface | interface | class |
 | Namespace | CLI namespace with dots replaced by underscore plus suffix _Client | CLI namespace | Defined in template |
 | Classes discovery | DataContractAttribute, MemberDataAttribute, JsonObjectAttribute or SerializableAttribute | TsClassAttribute, TsIgnoreAttribute or fluent API | Filters defined in a template, at design time |
