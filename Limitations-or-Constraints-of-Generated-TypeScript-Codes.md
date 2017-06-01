@@ -2,7 +2,7 @@
 Since Javascript is inherently a very dynamic language, the support for function overloading in TypeScript is fairly limited. Thus the one to one mapping between controller functions and TypeScript functions will resulting in overloading functions which Javascript doesn't like. The measurement in Strongly Typed Client API Generators is to rename overloading functions with the parameter signature.
 
 ```C#
-    [RoutePrefix("api/hello")](RoutePrefix(_api_hello_))
+    [RoutePrefix("api/hello")]
     public class HelloController : ApiController
     {
         // GET: api/hello
