@@ -11,47 +11,47 @@ namespace DemoWebApi.DemoData
         public const string DataNamespace = "http://fonlow.com/DemoData/2014/02";
     }
 
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     public enum AddressType
     {
-        [EnumMember](EnumMember)
+        [EnumMember]
         Postal,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Residential,
     };
   
     public enum MyEnumType
     {
-        [EnumMember](EnumMember)
+        [EnumMember]
         First = 1,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Two = 2,
     };
 
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     enum Days
     {
-        [EnumMember](EnumMember)
+        [EnumMember]
         Sat = 1,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Sun,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Mon,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Tue,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Wed,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Thu,
-        [EnumMember](EnumMember)
+        [EnumMember]
         Fri
     };
 
 
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     public class Address
     {
-        [DataMember](DataMember)
+        [DataMember]
         public Guid Id { get; set; }
 
         public Entity Entity { get; set; }
@@ -61,33 +61,33 @@ namespace DemoWebApi.DemoData
         /// </summary>
         public Guid EntityId { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string Street1 { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string Street2 { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string City { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string State { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string PostalCode { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string Country { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public AddressType Type { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public DemoWebApi.DemoData.Another.MyPoint Location;
     }
 
 
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     public class Entity
     {
         public Entity()
@@ -95,13 +95,13 @@ namespace DemoWebApi.DemoData
             Addresses = new List<Address>();
         }
 
-        [DataMember](DataMember)
+        [DataMember]
         public Guid Id { get; set; }
 
-        [DataMember(IsRequired =true)](DataMember(IsRequired-=true))
+        [DataMember(IsRequired =true)]
         public string Name { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public IList<Address> Addresses { get; set; }
 
         public override string ToString()
@@ -110,14 +110,14 @@ namespace DemoWebApi.DemoData
         }
     }
 
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     public class Person : Entity
     {
-        [DataMember](DataMember)
+        [DataMember]
         public string Surname { get; set; }
-        [DataMember](DataMember)
+        [DataMember]
         public string GivenName { get; set; }
-        [DataMember](DataMember)
+        [DataMember]
         public DateTime? BirthDate { get; set; }
 
         public override string ToString()
@@ -127,23 +127,23 @@ namespace DemoWebApi.DemoData
 
     }
 
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     public class Company : Entity
     {
-        [DataMember](DataMember)
+        [DataMember]
         public string BusinessNumber { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string BusinessNumberType { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string[][] TextMatrix
         { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public int[][][] Int3D;
 
-        [DataMember](DataMember)
+        [DataMember]
         public IEnumerable<string> Lines;
     }
 
@@ -151,12 +151,12 @@ namespace DemoWebApi.DemoData
 
 namespace DemoWebApi.DemoData.Another
 {
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
+    [DataContract(Namespace = Constants.DataNamespace)]
     public struct MyPoint
     {
-        [DataMember](DataMember)
+        [DataMember]
         public double X;
-        [DataMember](DataMember)
+        [DataMember]
         public double Y;
     }
 }
