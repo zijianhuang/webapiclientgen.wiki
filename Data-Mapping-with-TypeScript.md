@@ -65,7 +65,7 @@ Such transportation and transformation are done by Newtonsoft.JSON which can rea
 
 IDictionary<K,V> and Dictionary<K,V> are translated into an indexer like 
 ```js
-{[id: string](id_-string): DemoWebApi_DemoData_Client.Person }
+{[id: string]: DemoWebApi_DemoData_Client.Person }
 ```
 
 KeyValuePair<K, V> is translated into a structure like
@@ -80,11 +80,11 @@ In Javascript, the key of an indexer must be string.
 
 By default, all members generated in a TypeScript interface are optional, unless the members in the .NET classes are decorated with one of the following:
 ```C#
-[DataMember(IsRequired =true)](DataMember(IsRequired-=true))
+[DataMember(IsRequired =true)]
 ...
-[JsonProperty(Required = Required.Always)](JsonProperty(Required-=-Required.Always))
+[JsonProperty(Required = Required.Always)]
 ...
-[Required](Required)
+[Required]
 ...
 ```
 
