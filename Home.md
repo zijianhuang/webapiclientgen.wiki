@@ -55,7 +55,7 @@ Even if you decide to go the HATEOAS path, the POCO2TS application may generate 
 # Prerequisites
 
 **Server side:**
-1. .NET Framework 4.5
+1. .NET Framework 4.5.2
 1. ASP.NET Web API 2.2
 
 
