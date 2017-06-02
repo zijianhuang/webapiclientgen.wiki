@@ -33,7 +33,7 @@ If [CamelCasePropertyNamesContractResolver is in the pipeline](https://github.co
 
 **Hint:**
 
-The data binding of Web API through JSON objects and JSON.NET is case insensitive during deserialization.
+The data binding of Web API through JSON objects and JSON.NET is case insensitive during deserialization. In other words, ASP.NET Web API accepts properties of JSON object in case insensitive manner.
 
 **Remarks:**
 
