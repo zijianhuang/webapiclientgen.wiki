@@ -1,6 +1,6 @@
-Prior to version 1.7, property names and function names of TypeScript codes generated are the exact matches to the respective C1. codes of Web API. If the C1. codes follow the naming conventions of .NET class libraries, you will have pascal casing for property names and function names. This is somehow at odd against the [camel casing convention](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines) in javascript and JSON.
+Prior to version 1.7, property names and function names of TypeScript codes generated are the exact matches to the respective C# codes of Web API. If the C# codes follow the naming conventions of .NET class libraries, you will have pascal casing for property names and function names. This is somehow at odd against the [camel casing convention](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines) in javascript and JSON.
 
-If the Web front end developers are from C1. background, this is not a problem, since they are getting used to pascal casing. And by default Web API scaffolding codes generated JSON objects with property names exactly matching to the property names of POCO.
+If the Web front end developers are from C# background, this is not a problem, since they are getting used to pascal casing. And by default Web API scaffolding codes generated JSON objects with property names exactly matching to the property names of POCO.
 
 However, front-end developers from the other backgrounds might prefer the camel casing convention, and it is better to let the team decide what casing to use. Since version 1.7, WebApiClientGen optionally supports camelCasing when generating TypeScript codes. 
 
