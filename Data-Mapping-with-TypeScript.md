@@ -88,3 +88,15 @@ By default, all members generated in a TypeScript interface are optional, unless
 ...
 ```
 
+## Stream
+
+Stream is supported only in HTTP GET. For jQuery, the return type is "any". For Angular2, the return type is "Response".
+
+## Byte Array
+
+Byte array is supported only in HTTP GET. For jQuery and Angular 2, the return type is "Array<number>".
+
+**Remarks:**
+
+If you need to handle a lot Stream or Byte Array, it is better to put respective functions to a dedicated ApiController, and exclude the controller from the code generation process. 
+
