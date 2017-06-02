@@ -7,5 +7,5 @@
 * [Dynamic Object](Dynamic-Object)
 * [Required or Optional](Required-or-Optional)
 * [Opt-in or opt-out?](Opt-in-or-opt-out_)
-* [camelCasing or PascalCasing?](camelCasing-or-PascalCasing_)
+* [camelCasing or PascalCasing?](camelCasing-or-PascalCasing)
 * [Documentation](Documentation)
