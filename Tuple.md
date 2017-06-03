@@ -6,7 +6,7 @@ In C#, tuples are represented by [8 predefined generic types](https://msdn.micro
 
 In TypeScript, tuple types [represent JavaScript arrays with individually tracked element types](https://github.com/Microsoft/TypeScript/blob/master/doc/spec.md#3.3.3).
 
-In WebApiClientGen, the representation of tuples is in favor of the C#'s constructions, that is, each element is associated with a property name like "Item1", "Item2" and "Item3" etc. Such approach makes the C1. codes and TypeScript codes generated look alike for tuples.
+In WebApiClientGen, the representation of tuples is in favor of the C#'s constructions, that is, each element is associated with a property name like "Item1", "Item2" and "Item3" etc. Such approach makes the C# codes and TypeScript codes generated look alike for tuples.
 
 And because Tuple is decorated by SerializableAttribute, in the deserialized data the properties has prefix "m_" like "m_Item1", To make the serialization with .NET client codes and TypeScript client codes work with the exact matching between service data models of tuple and client data models,, you may append a line for DefaultContractResolver in function Register of class WebApiConfig in the App_Start folder:
 
@@ -40,7 +40,7 @@ And this solution will make the serialized data have properties like "Item1" and
 
 **Examples**
 
-C1. client API codes:
+C# client API codes:
 
 ```C#
         /// <summary>
