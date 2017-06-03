@@ -9,7 +9,7 @@
 * [Opt-in or opt-out?](Opt-in-or-opt-out_)
 * [camelCasing or PascalCasing?](camelCasing-or-PascalCasing_)
 * [Help Pages and Strongly Typed Client API](Help-Pages-and-Strongly-Typed-Client-API)
-
+* [Support for Android, Universal Windows, and iOS](Support-Xamarin)
 
 * [WebApiProxy v.s. WebApiClientGen](WebApiProxy-v.s.-WebApiClientGen)
 * [Swagger/AutoREST vs. WebApiClientGen](http://webandlife.blogspot.com.au/2015/12/swaggerautorest-vs-webapiclientgen.html)
