@@ -2,8 +2,8 @@ You might have some Web API functions that have object or dynamic object in POST
 
 Web API functions:
 ```C#
-        [HttpGet](HttpGet)
-        [Route("AnonymousDynamic")](Route(_AnonymousDynamic_))
+        [HttpGet]
+        [Route("AnonymousDynamic")]
         public dynamic GetAnonymousDynamic()
         {
             return new
@@ -13,8 +13,8 @@ Web API functions:
             };
         }
 
-        [HttpGet](HttpGet)
-        [Route("AnonymousObject")](Route(_AnonymousObject_))
+        [HttpGet]
+        [Route("AnonymousObject")]
         public object GetAnonymousObject()
         {
             return new
@@ -24,9 +24,9 @@ Web API functions:
             };
         }
 
-        [HttpPost](HttpPost)
-        [Route("AnonymousObject")](Route(_AnonymousObject_))
-        public object PostAnonymousObject([FromBody](FromBody) dynamic obj)
+        [HttpPost]
+        [Route("AnonymousObject")]
+        public object PostAnonymousObject([FromBody] dynamic obj)
         {
             if (obj==null)
             {
@@ -45,7 +45,7 @@ Web API functions:
 
 ```
 
-Client API C1. codes generated:
+Client API C# codes generated:
 ```C#
         /// <summary>
         /// 
