@@ -81,7 +81,7 @@ Ensure the following packages are referenced:
 
 ## Step 2: Run the DEBUG build of the Web API project to trigger the generation of client API codes
 
-Run the Web project in IDE with IIS Express. You have options of generating TypeScript client API codes, or C1. client API codes, or both.
+Run the Web project in IDE with IIS Express. You have options of generating TypeScript client API codes, or C# client API codes, or both.
 
 You then use Curl or Poster or any of your favorite client tools  to POST to http://localhost:10965/api/CodeGen, with content-type=application/json
 
@@ -110,7 +110,7 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 }
 ```
 
-If ClientLibraryProjectFolderName is not defined, no C1. client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
+If ClientLibraryProjectFolderName is not defined, no C# client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
 
 ### For .NET client API
 "ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
