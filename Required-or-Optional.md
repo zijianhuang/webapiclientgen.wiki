@@ -3,7 +3,7 @@ By default, all fields/properties in the client data models generated are option
 For example,
 
 ```C#
-        [DataMember(IsRequired =true)](DataMember(IsRequired-=true))//MVC and Web API does not care
+        [DataMember(IsRequired =true)]//MVC and Web API does not care
         [System.ComponentModel.DataAnnotations.Required](System.ComponentModel.DataAnnotations.Required)//MVC and Web API care about only this
         public string Name { get; set; }
 ```
