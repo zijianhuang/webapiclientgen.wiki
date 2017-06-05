@@ -8,7 +8,7 @@ For example,
         public string Name { get; set; }
 ```
  
-will be translated to client C1. codes:
+will be translated to client C# codes:
 
 ```C#
         [System.ComponentModel.DataAnnotations.RequiredAttribute()](System.ComponentModel.DataAnnotations.RequiredAttribute())
@@ -31,7 +31,7 @@ or client TypeScript codes:
         Name: string;
 ```
 
-All public fields in a struct will be required in TypeScript interfaces generated. And in C1. codes generated, only public fields are supported, and the types of fields are expected to be primitive types or value types. WebApiClientGen presumes that you follow the general guidelines of [choosing between class and struct](https://msdn.microsoft.com/en-us/library/ms229017.aspx).
+All public fields in a struct will be required in TypeScript interfaces generated. And in C# codes generated, only public fields are supported, and the types of fields are expected to be primitive types or value types. WebApiClientGen presumes that you follow the general guidelines of [choosing between class and struct](https://msdn.microsoft.com/en-us/library/ms229017.aspx).
 
 
 ## Client side validation 
