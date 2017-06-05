@@ -2,7 +2,7 @@ Among [alternative solutions of generating client codes](alternative-solutions-o
 
 1. What similar
 
-1. Both products provide C1. client proxy classes upon RESTful Web service developed through ASP.NET Web API Framework.
+1. Both products provide C# client proxy classes upon RESTful Web service developed through ASP.NET Web API Framework.
 1. The designs take advantage of the info exposed by ApiExplorer in order to provide semantically meaningful function names and class names to the client sides, provided the API controllers follow good naming conventions.
 1. The client programmers may get nice intellisense and hints with the proxy classes when writing client codes.
 
