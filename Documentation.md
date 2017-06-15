@@ -14,6 +14,6 @@
 * [WebApiProxy v.s. WebApiClientGen](WebApiProxy-v.s.-WebApiClientGen)
 * [Swagger/AutoREST vs. WebApiClientGen](http://webandlife.blogspot.com.au/2015/12/swaggerautorest-vs-webapiclientgen.html)
 * [Compare with TypeLITE and TypeWriter](Compare-with-TypeLITE-and-TypeWriter)
-* [Support Xamarin](Support Xamarin)
+* [Support Xamarin](Support-Xamarin)
 * [Good References](Good-References)
 * [Good References with TS](Good-References-with-TS)
