@@ -1,6 +1,6 @@
 # Before Getting Started
 
-## All custom complex types exposed in the API should be decorated by DataContractAttribute or JsonObjectAttribute
+**All custom complex types exposed in the API should be decorated by DataContractAttribute or JsonObjectAttribute, unless you want opt-out approaches of cherry-picking.**
 
 ### For .NET Client API
 The service CLR namespaces will be translated to client namespaces through appending ".Client" as suffix. For example, namespace My.Name.space will be translated to {"My.Name.space.Client"}.
