@@ -112,6 +112,9 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 
 If ClientLibraryProjectFolderName is not defined, no C# client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
 
+**Hints:**
+By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQuery, and WebApiNG2ClientAuto.ts is generated under "TypeScriptNG2Folder" for Angular 2. Sometimes you may want to customize the file names, then you may add property `"TypeScriptJQFile": YourClientApi.ts`  or `"TypeScriptNG2Folder": YourNG2ClientApi.ts` into the JSON post.
+
 ### For .NET client API
 "ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
 
