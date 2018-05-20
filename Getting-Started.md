@@ -28,6 +28,10 @@ In the Build tab of the project Properties page, check Output/XML Document File 
 
 If you have other assemblies for data models, you may do the same to ensure doc comments to be generated and copied over to the client API.
 
+**Remarks**
+
+In the .NET Core build of WebApiClientGen, this step is irrelevant. The toolkit will import from the XML document of the .NET Core Web API assembly directly.
+
 # Getting Started
 
 
@@ -119,6 +123,7 @@ By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQue
 NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
 
 ### For .NET client API
+
 "ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
 
 "ExcludedControllerNames" is a list of fully qualified controller names that are not exposed to the client API. There may be some API controllers are for Web browsers only, so you don't want them to be exposed to .NET client API.
