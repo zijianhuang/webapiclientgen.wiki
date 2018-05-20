@@ -105,7 +105,8 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 
         "CamelCase": true,
         "TypeScriptJQFolder": "Scripts\\ClientApi",
-        "TypeScriptNG2Folder": "..\\DemoAngular2\\ClientApi"
+        "TypeScriptNG2Folder": "..\\DemoAngular2\\ClientApi",
+        "NGVersion" : 5.0
     }
 }
 ```
@@ -114,6 +115,8 @@ If ClientLibraryProjectFolderName is not defined, no C# client API codes will be
 
 **Hints:**
 By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQuery, and WebApiNG2ClientAuto.ts is generated under "TypeScriptNG2Folder" for Angular 2. Sometimes you may want to customize the file names, then you may add property `"TypeScriptJQFile": YourClientApi.ts`  or `"TypeScriptNG2Folder": YourNG2ClientApi.ts` into the JSON post.
+
+NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
 
 ### For .NET client API
 "ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
