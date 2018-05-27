@@ -123,7 +123,7 @@ By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQue
 
 NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
 
-StringAsString is an option for .NET Core Web API which will return text/plain string by default, rather than json/application JSON object.
+StringAsString is an option for .NET Core Web API which will return text/plain string by default, rather than application/json JSON object. In contrast, ASP.NET Web API always return a string as application/json JSON object, unless you provide a custom made formatter that returns string as plain text in the response body.
 
 ### For .NET client API
 
