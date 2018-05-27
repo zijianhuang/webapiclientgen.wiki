@@ -196,3 +196,7 @@ test("PostAnonymousObject", function (assert) {
 **Hints:**
 
 In many scenarios of dynamic objects, [tuple](tuple) is a good alternative giving you both dynamic creation of object and strongly typed interfaces.
+
+**Remarks:**
+
+Dynamic Object is not supported in the .NET Core release.
