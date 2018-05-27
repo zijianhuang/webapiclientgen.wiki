@@ -106,6 +106,7 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
     "ClientApiOutputs": {
         "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
         "GenerateBothAsyncAndSync": true,
+        "StringAsString": true,
 
         "CamelCase": true,
         "TypeScriptJQFolder": "Scripts\\ClientApi",
@@ -121,6 +122,8 @@ If ClientLibraryProjectFolderName is not defined, no C# client API codes will be
 By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQuery, and WebApiNG2ClientAuto.ts is generated under "TypeScriptNG2Folder" for Angular 2. Sometimes you may want to customize the file names, then you may add property `"TypeScriptJQFile": YourClientApi.ts`  or `"TypeScriptNG2Folder": YourNG2ClientApi.ts` into the JSON post.
 
 NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
+
+StringAsString is an option for .NET Core Web API which will return text/plain string by default, rather than json/application JSON object.
 
 ### For .NET client API
 
