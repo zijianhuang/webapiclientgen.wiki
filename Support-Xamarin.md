@@ -5,24 +5,24 @@ The support for Android and iOS is done through Xamarin. As you can see from the
 
 When reviewing the C# codes generated as shown below:
 ```C#
-public async Task<long> CreatePersonAsync(DemoWebApi.DemoData.Client.Person p)
-{
-	var requestUri = new Uri(this.baseUri, "api/Entities");
-	using (var requestWriter = new System.IO.StringWriter())
-	{
-	var requestSerializer = JsonSerializer.Create();
-	requestSerializer.Serialize(requestWriter, p);
-	var content = new StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
-	var responseMessage = await client.PostAsync(requestUri, content);
-	responseMessage.EnsureSuccessStatusCode();
-	var stream = await responseMessage.Content.ReadAsStreamAsync();
-	using (JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(stream)))
-	{
-	var serializer = new JsonSerializer();
-	return System.Int64.Parse(jsonReader.ReadAsString());
-	}
-	}
-}
+        public async Task<long> CreatePersonAsync(DemoWebApi.DemoData.Client.Person p)
+        {
+            var requestUri = new Uri(this.baseUri, "api/Entities/createPerson");
+            using (var requestWriter = new System.IO.StringWriter())
+            {
+            var requestSerializer = JsonSerializer.Create();
+            requestSerializer.Serialize(requestWriter, p);
+            var content = new StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+            var responseMessage = await client.PostAsync(requestUri, content);
+            responseMessage.EnsureSuccessStatusCode();
+            var stream = await responseMessage.Content.ReadAsStreamAsync();
+            using (JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(stream)))
+            {
+            return System.Int64.Parse(jsonReader.ReadAsString());
+            }
+            }
+        }
+
 
 ```
 you might be wondering why the codes couldn't be simpler like what shown below:
