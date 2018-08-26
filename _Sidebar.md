@@ -5,6 +5,7 @@
 * [Tricky Array](Tricky-Array)
 * [Tuple](Tuple) (available since v1.5)
 * [Dynamic Object](Dynamic-Object)
+* [Generics](Generics)
 * [Required or Optional](Required-or-Optional)
 * [Opt-in or opt-out?](Opt-in-or-Opt-out)
 * [camelCasing or PascalCasing?](camelCasing-or-PascalCasing)
