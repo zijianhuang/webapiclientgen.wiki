@@ -96,6 +96,104 @@ Stream is supported only in HTTP GET. For jQuery, the return type is "any". For 
 
 Byte array is supported only in HTTP GET. For jQuery and Angular 2, the return type is "Array<number>".
 
+## Generics
+
+TypeScript supports [generics](https://www.typescriptlang.org/docs/handbook/generics.html), and WebApiClientGen 2.5 supports custom generic classes.
+
+Web API
+```c#
+    [DataContract(Namespace = Constants.DataNamespace)]
+    public class MimsResult<T>
+    {
+        [DataMember]
+        public T Result { get; set; }
+        [DataMember]
+        public DateTime GeneratedAt { get; set; }
+        [DataMember]
+        public bool Success { get; set; } = true;
+        [DataMember]
+        public string Message { get; set; }
+    }
+
+    [DataContract(Namespace = Constants.DataNamespace)]
+    public class MimsPackage
+    {
+        [DataMember]
+        public MimsResult<Decimal> Result { get; set; }
+
+        [DataMember]
+        public string Tag { get; set; }
+    }
+
+    [DataContract(Namespace = Constants.DataNamespace)]
+    public class MyGeneric<T, K, U>
+    {
+        [DataMember]
+        public T MyT { get; set; }
+
+        [DataMember]
+        public K MyK { get; set; }
+
+        [DataMember]
+        public U MyU { get; set; }
+
+        [DataMember]
+        public string Status { get; set; }
+    }
+
+        [HttpPost]
+        [Route("Mims")]
+        public MimsResult<string> GetMims([FromBody] MimsPackage p)
+...
+
+        [HttpPost]
+        [Route("MyGeneric")]
+        public MyGeneric<string, decimal, double> GetMyGeneric([FromBody] MyGeneric<string, decimal, double> s)
+...
+
+        [HttpPost]
+        [Route("MyGenericPerson")]
+        public MyGeneric<string, decimal, Person> GetMyGenericPerson([FromBody] MyGeneric<string, decimal, Person> s)
+...
+
+```
+
+Client API:
+```javascript
+    export interface MimsResult<T> {
+        result?: T;
+        generatedAt?: Date;
+        success?: boolean;
+        message?: string;
+    }
+
+    export interface MimsPackage {
+        result?: DemoWebApi_DemoData_Client.MimsResult<number>;
+        tag?: string;
+    }
+
+    export interface MyGeneric<T, K, U> {
+        myT?: T;
+        myK?: K;
+        myU?: U;
+        status?: string;
+    }
+
+        getMims(p: DemoWebApi_DemoData_Client.MimsPackage): Observable<DemoWebApi_DemoData_Client.MimsResult<string>> {
+            return this.http.post<DemoWebApi_DemoData_Client.MimsResult<string>>(this.baseUri + 'api/Entities/Mims', JSON.stringify(p), { headers: { 'Content-Type': 'application/json;charset=UTF-8' } });
+        }
+
+        getMyGeneric(s: DemoWebApi_DemoData_Client.MyGeneric<string, number, number>): Observable<DemoWebApi_DemoData_Client.MyGeneric<string, number, number>> {
+            return this.http.post<DemoWebApi_DemoData_Client.MyGeneric<string, number, number>>(this.baseUri + 'api/Entities/MyGeneric', JSON.stringify(s), { headers: { 'Content-Type': 'application/json;charset=UTF-8' } });
+        }
+
+        getMyGenericPerson(s: DemoWebApi_DemoData_Client.MyGeneric<string, number, DemoWebApi_DemoData_Client.Person>): Observable<DemoWebApi_DemoData_Client.MyGeneric<string, number, DemoWebApi_DemoData_Client.Person>> {
+            return this.http.post<DemoWebApi_DemoData_Client.MyGeneric<string, number, DemoWebApi_DemoData_Client.Person>>(this.baseUri + 'api/Entities/MyGenericPerson', JSON.stringify(s), { headers: { 'Content-Type': 'application/json;charset=UTF-8' } });
+        }
+
+```
+
+
 **Remarks:**
 
 If you need to handle a lot Stream or Byte Array, it is better to put respective functions to a dedicated ApiController, and exclude the controller from the code generation process. 
