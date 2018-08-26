@@ -199,4 +199,4 @@ In many scenarios of dynamic objects, [tuple](tuple) is a good alternative givin
 
 **Remarks:**
 
-Dynamic Object is not supported in the .NET Core release.
+Dynamic Object is not supported in releases for .NET Core 2.0 however had become supported in releases for .NET Core 2.1.
