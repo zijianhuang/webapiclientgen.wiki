@@ -10,6 +10,7 @@
 * [Opt-in or opt-out?](Opt-in-or-opt-out)
 * [camelCasing or PascalCasing?](camelCasing-or-PascalCasing)
 * [Help Pages and Strongly Typed Client API](Help-Pages-and-Strongly-Typed-Client-API)
+* [Limited or Restricted Supports for Non-typed Returns](ActionResult)
 * [Support for Android, Universal Windows, and iOS](Support-Xamarin)
 
 * [WebApiProxy v.s. WebApiClientGen](WebApiProxy-v.s.-WebApiClientGen)
