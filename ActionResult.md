@@ -115,3 +115,6 @@ Angular TypeScript Client API:
         }
 ```
 
+## .NET Core Web API
+
+In .NET Core Web API, there are Microsoft.AspNetCore.Mvc.IActionResult and Microsoft.AspNetCore.Mvc.ActionResult. For the first one, the client codes are identical to what generated for System.Web.Http.IHttpActionResult. For the second one, the client codes identical to what generated for System.Net.Http.HttpResponseMessage.
