@@ -4,8 +4,8 @@ This project delivers these products:
 1. [Code generator for strongly typed client API in C#](Documentation) supporting desktop, Universal Windows, Android and iOS.
 1. [Code generator for strongly typed client API in TypeScript](Code-generator-for-strongly-typed-client-API-in-TypeScript) for jQuery and Angular 2.
 1. [TypeScript CodeDOM](TypeScript-CodeDOM), a CodeDOM component for TypeScript, derived from CodeDOM of .NET Framework.
-1. [POCO2TS.exe](POCO2TS.exe), a command line program that generates TypsScript interfaces from POCO classes.
-1. [Fonlow.Poco2Ts](Fonlow.Poco2Ts), a component that generates TypsScript interfaces from POCO classes
+1. [POCO2TS.exe](POCO2TS.exe), a command line program that generates TypeScript interfaces from POCO classes.
+1. [Fonlow.Poco2Ts](Fonlow.Poco2Ts), a component that generates TypeScript interfaces from POCO classes
 
 # Examples
 
