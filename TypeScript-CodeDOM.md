@@ -5,7 +5,9 @@ CodeDOM in .NET Framework has come with 3 providers:
 
 There's not yet TypeScriptCodeProvider in .NET Framework from Microsoft. While JSCriptCodeProvider is good enough for generating javascript codes which you don't need to know the implementation details, TypeScript CodeDOM could provide other benefits:
 1. Strongly typed interfaces and function prototypes for validation during design time and compile time.
-1. Re-use some portion of CodeDom codes if multiple target OO languages are needed.
+1. Re-use some portion of CodeDOM codes if multiple target OO languages are needed.
+
+![TypeScript CodeDOM logo](https://raw.githubusercontent.com/zijianhuang/webapiclientgen/master/Doc/icons/TypeScriptCodeDOM128.png)
 
 **Supported CodeDOM classes**
 
