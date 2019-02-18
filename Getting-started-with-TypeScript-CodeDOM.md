@@ -4,6 +4,6 @@ Examples:
 1. [CodeExpression](https://github.com/zijianhuang/webapiclientgen/blob/master/Tests/TypeScriptCodeDomTestsShared/TsCodeExpression.cs)
 1. [CodeStatement](https://github.com/zijianhuang/webapiclientgen/blob/master/Tests/TypeScriptCodeDomTestsShared/TsCodeStatement.cs)
 1. [CodeTypeDeclaration](https://github.com/zijianhuang/webapiclientgen/blob/master/Tests/TypeScriptCodeDomTestsShared/TsTypes.cs)
-1. [Generate interfaces from POCO classes](https://github.com/zijianhuang/webapiclientgen/blob/master/Fonlow.Poco2TsShared/TsPodGen.cs)
+1. [Generate interfaces from POCO classes](https://github.com/zijianhuang/webapiclientgen/blob/master/Poco2TsShared/Program.cs)
 
 
