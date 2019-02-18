@@ -58,6 +58,3 @@ Fonlow.TypeScriptCodeDom.TypeScriptCodeProvider supports major TypeScript langua
 
 In the future, there may be a spin-off for developing TypeScript CodeDOM following the evolution of TypeScript.
 
-**Remarks**
-
-Further development of TypeScript CodeDOM after v1.6.1 is hosted to [Github repository](https://github.com/zijianhuang/TypeScriptCodeDOM) .
