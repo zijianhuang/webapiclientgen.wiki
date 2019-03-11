@@ -56,5 +56,5 @@ Fonlow.TypeScriptCodeDom.TypeScriptCodeProvider supports major TypeScript langua
 
 **Hints:**
 
-In the future, there may be a spin-off for developing TypeScript CodeDOM following the evolution of TypeScript.
+TypeScript CodeDOM is a by-product of the development of WebApiClientGen, thus POCO2TS and WebApiClientGen are the first 2 applications of TypeScript CodeDOM. In the future, there may be a spin-off for developing TypeScript CodeDOM following the evolution of TypeScript.
 
