@@ -111,7 +111,9 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
         "CamelCase": true,
         "TypeScriptJQFolder": "Scripts\\ClientApi",
         "TypeScriptNG2Folder": "..\\DemoAngular2\\ClientApi",
-        "NGVersion" : 5.0
+        "NGVersion" : 5.0,
+	"TypeScriptAxiosFolder": "..\\axios\\src\\clientapi"
+
     }
 }
 ```
@@ -119,7 +121,7 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 If ClientLibraryProjectFolderName is not defined, no C# client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
 
 **Hints:**
-By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQuery, and WebApiNG2ClientAuto.ts is generated under "TypeScriptNG2Folder" for Angular 2. Sometimes you may want to customize the file names, then you may add property `"TypeScriptJQFile": YourClientApi.ts`  or `"TypeScriptNG2Folder": YourNG2ClientApi.ts` into the JSON post.
+By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQuery, and WebApiNG2ClientAuto.ts is generated under "TypeScriptNG2Folder" for Angular 2. Sometimes you may want to customize the file names, then you may add property `"TypeScriptJQFile": YourClientApi.ts`,  or `"TypeScriptNG2Folder": YourNG2ClientApi.ts`, or `"TypeScriptAxiosFile"`: YourAxiosClientApi.ts into the JSON post.
 
 NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
 
