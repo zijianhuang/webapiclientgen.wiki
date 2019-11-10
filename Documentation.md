@@ -19,3 +19,4 @@
 * [Support Xamarin](Support-Xamarin)
 * [Good References](Good-References)
 * [Good References with TS](Good-References-with-TS)
+* [Migration from WebApiClientGen v2.8 to v3.0](Migration-28-30)
