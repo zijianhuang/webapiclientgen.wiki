@@ -1,4 +1,4 @@
-WebApiClientGen v2.8 has built-in supports for jQuery, Angular 2+, AXIOS and Aurelia. V3.0 has the supports being moved to plugins. If you are using v2.8 for your Web API projects, please through this change log.
+WebApiClientGen v2.8 has built-in supports for jQuery, Angular 2+, AXIOS and Aurelia. V3.0 has the supports being moved to plugins. If you are using v2.8 for your Web API projects, please walk through this change log in order to adjust in existing developments.
 
 **Changes:**
 1. WebApiClientGen packages are built on .NET Framework 4.6.2 while prior releases were built on 4 and 4.5.2.
@@ -69,6 +69,8 @@ WebApiClientGen v2.8 has built-in supports for jQuery, Angular 2+, AXIOS and Aur
 
 	}
 }
-
-
 ```
+
+**Hints:**
+
+The outputs of client API codes remain the same, thus there won't be any change to existing deployments on both the server side and the client side. WebApiClientGen is to be used during development, thus the breaking changes impact only on existing developments.
