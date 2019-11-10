@@ -58,7 +58,7 @@ namespace Fonlow.WebApiClientGen
         /// </summary>
         /// <param name="parameters"></param>
         /// <returns>OK if OK</returns>
-        [HttpPost](HttpPost)
+        [HttpPost]
         public string TriggerCodeGen(CodeGenParameters parameters)
         {
 ...
@@ -91,32 +91,66 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 
 ```js
 {
-    "ApiSelections": {
-        "ExcludedControllerNames": [
-            "DemoWebApi.Controllers.Account"
-        ],
+	"ApiSelections": {
+		"ExcludedControllerNames": [
+			"DemoWebApi.Controllers.Account",
+			"DemoWebApi.Controllers.FileUpload"
+		],
 
-        "DataModelAssemblyNames": [
-            "DemoWebApi.DemoData",
-            "DemoWebApi"
-        ],
-        "CherryPickingMethods": 1
-    },
+		"DataModelAssemblyNames": [
+			"DemoWebApi.DemoData",
+			"DemoWebApi"
+		],
+		"CherryPickingMethods": 3
+	},
 
-    "ClientApiOutputs": {
-        "ClientLibraryProjectFolderName": "DemoWebApi.ClientApi",
-        "GenerateBothAsyncAndSync": true,
-        "StringAsString": true,
+	"ClientApiOutputs": {
+		"ClientLibraryProjectFolderName": "..\\DemoWebApi.ClientApi",
+		"GenerateBothAsyncAndSync": true,
 
-        "CamelCase": true,
-        "TypeScriptJQFolder": "Scripts\\ClientApi",
-        "TypeScriptNG2Folder": "..\\DemoAngular2\\ClientApi",
-        "NGVersion" : 5.0,
-	"TypeScriptAureliaFolder": "..\\aurelia\\src\\clientapi",
-	"TypeScriptAxiosFolder": "..\\axios\\src\\clientapi"
+		"Plugins": [
+			{
+				"AssemblyName": "Fonlow.WebApiClientGen.jQuery",
+				"TargetDir": "Scripts\\ClientApi",
+				"TSFile": "WebApiJQClientAuto.ts",
+				"AsModule": false,
+				"ContentType": "application/json;charset=UTF-8",
+				"CamelCase": true
+			},
 
-    }
+			{
+				"AssemblyName": "Fonlow.WebApiClientGen.NG2",
+				"TargetDir": "..\\DemoNGCli\\NGSource\\src\\ClientApi",
+				"TSFile": "WebApiNG2ClientAuto.ts",
+				"AsModule": true,
+				"ContentType": "application/json;charset=UTF-8",
+				"CamelCase": true
+			},
+
+			{
+				"AssemblyName": "Fonlow.WebApiClientGen.Axios",
+				"TargetDir": "..\\axios\\src\\clientapi",
+				"TSFile": "WebApiAxiosClientAuto.ts",
+				"AsModule": true,
+				"ContentType": "application/json;charset=UTF-8",
+				"CamelCase": true
+			},
+
+			{
+				"AssemblyName": "Fonlow.WebApiClientGen.Aurelia",
+				"TargetDir": "..\\aurelia\\src\\clientapi",
+				"TSFile": "WebApiAureliaClientAuto.ts",
+				"AsModule": true,
+				"ContentType": "application/json;charset=UTF-8",
+				"CamelCase": true
+			}
+
+		]
+
+
+	}
 }
+
 ```
 
 If ClientLibraryProjectFolderName is not defined, no C# client API codes will be generated. And if TypeScriptFolder is not defined, no TypeScript client API codes will be generated.
