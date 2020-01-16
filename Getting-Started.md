@@ -107,6 +107,7 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 	"ClientApiOutputs": {
 		"ClientLibraryProjectFolderName": "..\\DemoWebApi.ClientApi",
 		"GenerateBothAsyncAndSync": true,
+		"CSClientNamespaceSuffix": ".Client" // if undefined, it is .Client anyway.
 
 		"Plugins": [
 			{
@@ -124,7 +125,8 @@ You then use Curl or Poster or any of your favorite client tools  to POST to htt
 				"TSFile": "WebApiNG2ClientAuto.ts",
 				"AsModule": true,
 				"ContentType": "application/json;charset=UTF-8",
-				"CamelCase": true
+				"CamelCase": true,
+				"ClientNamespaceSuffix": ".Client" // if undefined, it is .Client anyway which will become _Client
 			},
 
 			{
