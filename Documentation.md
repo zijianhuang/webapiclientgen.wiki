@@ -7,6 +7,7 @@
 * [Generics](Generics) (available since v2.5)
 * [Dynamic Object](Dynamic-Object)
 * [Required or Optional](Required-or-Optional)
+* [ActionNameAttribute for Alternative Client Function Name](ActionNameAttribute)
 * [Opt-in or opt-out?](Opt-in-or-opt-out)
 * [camelCasing or PascalCasing?](camelCasing-or-PascalCasing)
 * [Help Pages and Strongly Typed Client API](Help-Pages-and-Strongly-Typed-Client-API)
