@@ -19,5 +19,12 @@ The overlapping areas:
 1. Strongly typed API.
 2. Client side data models.
 
+## Design Preferences
+* Headers and cookie manipulations are often for authentication. Such manipulations could be done through intercept.
+* REST could be considered as technical details at the transportation layer, while RPC may provide higher abstraction of business logic.
 
 This is one of the reasons why OpenApiToClientCodes could generate cleaner and simpler client codes within the business scope of specific client programming. 
+
+## In what scenarios you should not use OpenApiToClientCodes
+* The Open API definitions use header for data payload.
+* Use arbitrary url paths without consistent patterns.
