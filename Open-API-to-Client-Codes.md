@@ -25,6 +25,9 @@ The overlapping areas:
 
 This is one of the reasons why OpenApiToClientCodes could generate cleaner and simpler client codes within the business scope of specific client programming. 
 
+In Open API, there are some features not friendly to strongly typed languages like C# but to JavasScript:
+1. Discriminator Object with oneOf, anyOf, allOff. The best match could be object, rather than picking one. Or translate this into tuple
+
 ## In what scenarios you should not use OpenApiToClientCodes
 * The Open API definitions use header for data payload.
 * Use arbitrary url paths without consistent patterns.
