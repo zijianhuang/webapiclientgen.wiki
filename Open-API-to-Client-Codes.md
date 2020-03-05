@@ -31,3 +31,10 @@ In Open API, there are some features not friendly to strongly typed languages li
 ## In what scenarios you should not use OpenApiToClientCodes
 * The Open API definitions use header for data payload.
 * Use arbitrary url paths without consistent patterns.
+
+## Roadmap
+
+1. Better handling of allOf, anyOf and oneOff, in TS and C#.
+2. Optionally define one namespace for data models and the other for functions.
+3. Options to remove invalid characters in operationId;
+4. Pick part of the path or operationId as a container class.
