@@ -31,6 +31,8 @@ In Open API, there are some features not friendly to strongly typed languages li
 ## In what scenarios you should not use OpenApiToClientCodes
 * The Open API definitions use header for data payload.
 * Use arbitrary url paths without consistent patterns.
+* Request body of POST and Put uses content media types other than text/plain and application/json. For Example, application/x-www-form-urlencoded.
+* Swagger 1.0, 2.0
 
 ## Roadmap
 
