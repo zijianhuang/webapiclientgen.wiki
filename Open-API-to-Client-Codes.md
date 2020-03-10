@@ -38,5 +38,4 @@ In Open API, there are some features not friendly to strongly typed languages li
 
 1. Better handling of allOf, anyOf and oneOff, in TS and C#.
 2. Optionally define one namespace for data models and the other for functions.
-3. Options to remove invalid characters in operationId;
-4. Pick part of the path or operationId as a container class.
+3. Some property constraints may become doc comments.
