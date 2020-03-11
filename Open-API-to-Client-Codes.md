@@ -34,6 +34,11 @@ In Open API, there are some features not friendly to strongly typed languages li
 * Request body of POST and Put uses content media types other than text/plain and application/json. For Example, application/x-www-form-urlencoded.
 * Swagger 1.0, 2.0
 
+
+## What not supported
+1. Post form data.
+2. Post stream data for upload
+
 ## Roadmap
 
 1. Better handling of allOf, anyOf and oneOff, in TS and C#.
