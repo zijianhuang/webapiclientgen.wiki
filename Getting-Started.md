@@ -1,14 +1,14 @@
 # Before Getting Started
 
-**All custom complex types exposed in the API should be decorated by DataContractAttribute or JsonObjectAttribute, unless you want opt-out approaches of cherry-picking.**
+**All custom complex types exposed in the API should be decorated by DataContractAttribute, JsonObjectAttribute or SerializableAttribute, unless you want opt-out approaches of cherry-picking.**
 
 ### For .NET Client API
-The service CLR namespaces will be translated to client namespaces through appending ".Client" as suffix. For example, namespace My.Name.space will be translated to {"My.Name.space.Client"}.
+The service CLR namespaces will be translated to client namespaces through appending ".Client" as suffix by default. For example, namespace My.Name.space will be translated to {"My.Name.space.Client"}.
 
 ### For TypeScript Client API
 While ASP.NET MVC and Web API use NewtonSoft.Json for JSON applications, NewtonSoft.Json can [handle well POCO classes decorated by DataContractAttribute](http://www.newtonsoft.com/json/help/html/serializationattributes.htm).
 
-The CLR namespaces will be translated to TypeScript namespaces through replacing dot with underscore and adding "Client" as suffix. For example, namespace My.Name.space will be translated to {"My_Name_space_Client"}.
+The CLR namespaces will be translated to TypeScript namespaces through replacing dot with underscore and adding "Client" as suffix by default. For example, namespace My.Name.space will be translated to {"My_Name_space_Client"}.
 
 ### Enable Doc Comments of Web API
 
@@ -69,19 +69,24 @@ namespace Fonlow.WebApiClientGen
 The CodeGenController should be available only during development in the debug build, since the client API should be generated once for each version of the Web API.
 
 
-**Remarks**
+**Hints**
 
-CodeGenController is installed in YourMvcOrWebApiProject/Controllers, even though the scaffolding of a MVC project has folder API for derived classes of ApiController. 
+* CodeGenController is installed in YourMvcOrWebApiProject/Controllers, even though the scaffolding of a MVC project has folder API for derived classes of ApiController. 
+* In WebApiClientGenCore, you need to manually create [CodeGenController](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoCoreWeb/Controllers/CodeGenController.cs).
 
 ## Step 1: Create the .NET client API project (optional)
 This step is not needed if you don't expect any client program coded on .NET Framework.
 
-Ensure the following packages are referenced:
+For .NET Framework:
 1. Microsoft ASP.NET Web API 2.2 Client Libraries
 1. Json.NET which is introduced through the first one by default.
 1. System.Runtime.Serialization
 1. System.ServiceModel
 1. System.ComponentModel.DataAnnotations
+
+For .NET Core:
+1. System.Net.Http
+1. Newtonsoft.Json
 
 ## Step 2: Run the DEBUG build of the Web API project to trigger the generation of client API codes
 
@@ -163,6 +168,81 @@ By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQue
 NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
 
 StringAsString is an option for .NET Core Web API which will return text/plain string by default, rather than application/json JSON object. In contrast, ASP.NET Web API always return a string as application/json JSON object, unless you provide a custom made formatter that returns string as plain text in the response body.
+
+"ClientApiOutputs" in CodeGen.json is mapped to the following:
+```cs
+	/// <summary>
+	/// Client APIs as output for C#, jQuery and NG etc.
+	/// </summary>
+	public class CodeGenOutputs
+	{
+		/// <summary>
+		/// Assuming the client API project is the sibling of Web API project. Relative path to the WebApi project should be fine.
+		/// </summary>
+		public string ClientLibraryProjectFolderName { get; set; }
+
+		/// <summary>
+		/// For .NET client, generate both async and sync functions for each Web API function
+		/// </summary>
+		public bool GenerateBothAsyncAndSync { get; set; }
+
+		/// <summary>
+		/// Container class's constructor is with HttpClient parameter only and the HttpClient should be initialized with BaseAddress in app codes
+		/// </summary>
+		public bool DIFriendly { get; set; }
+
+		/// <summary>
+		/// Whether the Web API return string as string, rather than JSON object which is a double quoted string.
+		/// </summary>
+		public bool StringAsString { get; set; }
+
+		/// <summary>
+		/// Whether to conform to the camel casing convention of javascript and JSON.
+		/// If not defined, WebApiClientGen will check if GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.ContractResolver is Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver;
+		/// If CamelCasePropertyNamesContractResolver is presented, camelCasing will be used. If not, no camelCasing transformation will be used.
+		/// The default is ".Client".
+		/// </summary>
+		public bool? CamelCase { get; set; }
+
+		public string CSClientNamespaceSuffix { get; set; } = ".Client";
+
+		/// <summary>
+		/// Each controller is mapped into a container class to contain client API functions matching controller operations.
+		/// By default the container is named after the controller name, for example, service class ValuesController will result in client container class Values.
+		/// You may define a container name suffix such as "Client", so the generated container class name may become ValuesClient.
+		/// </summary>
+		public string ContainerNameSuffix { get; set; }
+
+		public JSPlugin[] Plugins { get; set; }
+	}
+```
+
+Each member of Plugins[] in CodeGen.json is mapped to the following:
+```cs
+	public class JSPlugin
+	{
+		public string AssemblyName { get; set; }
+
+		public string TargetDir { get; set; }
+
+		public string TSFile { get; set; }
+
+		/// <summary>
+		/// HTTP content type used in POST of HTTP of NG2. so text/plain could be used to avoid preflight in CORS.
+		/// </summary>
+		public string ContentType { get; set; }
+
+		/// <summary>
+		/// True to have "export namespace"; false to have "namespace". jQuery wants "namespace".
+		/// </summary>
+		public bool AsModule { get; set; }
+
+		public string ClientNamespaceSuffix { get; set; } = ".Client";
+
+		public string ContainerNameSuffix { get; set; }
+	}
+
+```
 
 ### For .NET client API
 
