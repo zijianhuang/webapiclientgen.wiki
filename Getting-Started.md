@@ -244,6 +244,9 @@ Each member of Plugins[] in CodeGen.json is mapped to the following:
 
 ```
 
+**Remarks**
+DIFriendly is handy is more handy when being used with IHttpClientfactory in ASP.NET Core, and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
+
 ### For .NET client API
 
 "ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
