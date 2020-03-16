@@ -245,7 +245,8 @@ Each member of Plugins[] in CodeGen.json is mapped to the following:
 ```
 
 **Remarks**
-DIFriendly is handy is more handy when being used with IHttpClientfactory in ASP.NET Core, and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
+
+`DIFriendly` is handy when being used with [IHttpClientFactory in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1), and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
 
 ### For .NET client API
 
