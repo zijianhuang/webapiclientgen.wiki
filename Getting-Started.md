@@ -49,18 +49,17 @@ Additionally, CodeGenController.cs is added to the project's Controllers folder.
 
 namespace Fonlow.WebApiClientGen
 {
-    [System.Web.Http.Description.ApiExplorerSettings(IgnoreApi = true)](System.Web.Http.Description.ApiExplorerSettings(IgnoreApi-=-true))//this controller is a dev backdoor during development, no need to be visible in ApiExplorer.
-    public class CodeGenController : ApiController
-    {
-        /// <summary>
-        /// Trigger the API to generate WebApiClientAuto.cs for an established client API project.
-        /// POST to  http://localhost:10965/api/CodeGen with json object CodeGenParameters
-        /// </summary>
-        /// <param name="parameters"></param>
-        /// <returns>OK if OK</returns>
-        [HttpPost]
-        public string TriggerCodeGen(CodeGenParameters parameters)
-        {
+	[System.Web.Http.Description.ApiExplorerSettings(IgnoreApi = true)]//this controller is a dev backdoor during development, no need to be visible in ApiExplorer.
+	public class CodeGenController : ApiController
+	{
+		/// <summary>
+		/// Trigger the API to generate WebApiClientAuto.cs for an established client API project.
+		/// </summary>
+		/// <param name="settings"></param>
+		/// <returns>OK if OK</returns>
+		[HttpPost]
+		public IHttpActionResult TriggerCodeGen(CodeGenSettings settings)
+		{
 ...
         }
     }
@@ -72,7 +71,7 @@ The CodeGenController should be available only during development in the debug b
 **Hints**
 
 * CodeGenController is installed in YourMvcOrWebApiProject/Controllers, even though the scaffolding of a MVC project has folder API for derived classes of ApiController. 
-* In WebApiClientGenCore, you need to manually create [CodeGenController](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoCoreWeb/Controllers/CodeGenController.cs).
+* In WebApiClientGenCore, you need to manually create [CodeGenController](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoCoreWeb/Controllers/CodeGenController.cs) and please find out more at [Generate C# Client API for ASP.NET Core Web API](https://www.codeproject.com/Articles/1243908/Generate-Csharp-Client-API-for-ASP-NET-Core-Web-AP.)
 
 ## Step 1: Create the .NET client API project (optional)
 This step is not needed if you don't expect any client program coded on .NET Framework.
