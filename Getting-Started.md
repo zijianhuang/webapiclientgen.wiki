@@ -181,6 +181,11 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 		public string ClientLibraryProjectFolderName { get; set; }
 
 		/// <summary>
+		/// File to be generated under Client Library Project Folder. The default is WebApiClientAuto.cs.
+		/// </summary>
+		public string FileName { get; set; } = "WebApiClientAuto.cs";
+
+		/// <summary>
 		/// For .NET client, generate both async and sync functions for each Web API function
 		/// </summary>
 		public bool GenerateBothAsyncAndSync { get; set; }
