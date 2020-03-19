@@ -167,6 +167,39 @@ By default, WebApiClientAuto.ts is generated under "TypeScriptJQFolder" for jQue
 NGVersion is a new setting introduced in WebApiClientGen 2.4. By default, WebApiClientGen 2.4 and greater will by default declare the import as `import { Observable } from 'rxjs';`  . If you are still using Angular 5.x, you need to declare "NGVersion" : 5 in the JSON config, so the import in the generated codes will be `import { Observable } from 'rxjs/Observable';` . 
 
 StringAsString is an option for .NET Core Web API which will return text/plain string by default, rather than application/json JSON object. In contrast, ASP.NET Web API always return a string as application/json JSON object, unless you provide a custom made formatter that returns string as plain text in the response body.
+"ApiSelections" in CodeGen.json is mapped to the following:
+```c#
+	/// <summary>
+	/// For cherry picking APIs and data models 
+	/// </summary>
+	public class CodeGenConfig
+	{
+		public string[] ExcludedControllerNames { get; set; }
+
+		/// <summary>
+		/// Assembly names without file extension
+		/// </summary>
+		public string[] DataModelAssemblyNames { get; set; }
+
+		/// <summary>
+		/// Similar to DataModelAssemblyNames however, each assembly could have a CherryPickingMethods. An assembly should appear in either DataModelAssemblyNames or DataModels.
+		/// </summary>
+		public DataModel[] DataModels { get; set; }
+
+		/// <summary>
+		/// Cherry picking methods of POCO classes
+		/// </summary>
+		public int? CherryPickingMethods { get; set; }
+
+	}
+
+	public class DataModel
+	{
+		public string AssemblyName { get; set; }
+
+		public int? CherryPickingMethods { get; set; }
+	}
+```
 
 "ClientApiOutputs" in CodeGen.json is mapped to the following:
 ```cs
