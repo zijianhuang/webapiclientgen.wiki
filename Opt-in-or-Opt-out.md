@@ -58,4 +58,37 @@ ASP.NET MVC / Web API Help Page has such logic as illustrated in the code snippe
         }
 ```
 
-WebApiClientGen does not deal with XmlIgnoreAttribute since NoeSerializedAttribute is more appropriate in Web API designs. 
+WebApiClientGen does not deal with XmlIgnoreAttribute since NoeSerializedAttribute is more appropriate in Web API designs.
+
+## WebApiClientGenCore
+
+For .NET Core, in addition to cherry picking mentioned above with the JSON codegen payload, you could have  the following codes to opt-out all API controllers.
+
+```c#
+    public class Startup
+    {
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddMvc( // or AddControllers, or AddControllersWithViews, 
+                options =>
+                {
+#if DEBUG
+                    options.Conventions.Add
+                     (new Fonlow.CodeDom.Web.ApiExplorerVisibilityEnabledConvention());//To make ApiExplorer be visible to WebApiClientGen
+#endif
+                }
+                );
+```
+
+This includes all controllers except those decorated by ApiExplorerSettingsAttribute or ApiControllerAttribute.
+
+Alternatively, if you prefer opt-in approach, you may use ApiExplorerSettingsAttribute to decorate a Web API controller, like this one:
+
+```c#
+[ApiExplorerSettings(IgnoreApi = false)] // or [ApiController]
+[Route("api/[controller]")]
+public class HeroesController : ControllerBase
+{
+
+```
+Then there's no need to add ApiExplorerVisibilityEnabledConvention.
