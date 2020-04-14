@@ -6,6 +6,8 @@
 * [Tuple](Tuple) (available since v1.5)
 * [Generics](Generics) (available since v2.5)
 * [Dynamic Object](Dynamic-Object)
+* [Enum](Enum)
+* [Array as HTTP query](Array-Http-Query)
 * [Required or Optional](Required-or-Optional)
 * [ActionNameAttribute for Alternative Client Function Name](ActionNameAttribute)
 * [Opt-in or opt-out?](Opt-in-or-opt-out)
