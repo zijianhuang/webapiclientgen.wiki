@@ -204,7 +204,7 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 "ClientApiOutputs" in CodeGen.json is mapped to the following:
 ```cs
 	/// <summary>
-	/// Client APIs as output for C#, jQuery and NG etc.
+	/// Client APIs as output for C#, jQuery and NG etc. Mapped to "ClientApiOutputs" in CodeGen.json.
 	/// </summary>
 	public class CodeGenOutputs
 	{
@@ -214,7 +214,7 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 		public string ClientLibraryProjectFolderName { get; set; }
 
 		/// <summary>
-		/// File to be generated under Client Library Project Folder. The default is WebApiClientAuto.cs.
+		/// File to be generated under ClientLibraryProjectFolder. The default is WebApiClientAuto.cs.
 		/// </summary>
 		public string FileName { get; set; } = "WebApiClientAuto.cs";
 
@@ -249,6 +249,21 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 		/// You may define a container name suffix such as "Client", so the generated container class name may become ValuesClient.
 		/// </summary>
 		public string ContainerNameSuffix { get; set; }
+
+		/// <summary>
+		/// System.ComponentModel.DataAnnotations attributes are to be copied over, including Required, Range, MaxLength, MinLength and StringLength
+		/// </summary>
+		public bool DataAnnotationsEnabled { get; set; }
+
+		/// <summary>
+		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression.
+		/// </summary>
+		public bool DataAnnotationsToComments { get; set; }
+
+		/// <summary>
+		/// Replace EnsureSuccessStatusCode with EnsureSuccessStatusCodeEx for specific unsuccessful HTTP status handling, which throws YourClientWebApiRequestException.
+		/// </summary>
+		public bool UseEnsureSuccessStatusCodeEx { get; set; }
 
 		public JSPlugin[] Plugins { get; set; }
 	}
