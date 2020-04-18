@@ -210,7 +210,7 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 	public class CodeGenOutputs
 	{
 		/// <summary>
-		/// Assuming the client API project is the sibling of Web API project. Relative path to the WebApi project should be fine.
+		/// Assuming the client API project is the sibling of Web API project. Relative path to the running instance of the WebApi project should be fine.
 		/// </summary>
 		public string ClientLibraryProjectFolderName { get; set; }
 
@@ -270,7 +270,10 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 ```
 **Remarks**
 
-`DIFriendly` is handy when being used with [IHttpClientFactory in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1), and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
+* `DIFriendly` is handy when being used with [IHttpClientFactory in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1), and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
+* `ClientLibraryProjectFolderName` is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
+* `ExcludedControllerNames` is a list of fully qualified controller names that are not exposed to the client API. There may be some API controllers are for Web browsers only, so you don't want them to be exposed to .NET client API.
+* `GenerateBothAsyncAndSync` indicates whether to generate both async functions and sync functions. By default, if not defined, the code gen will generate only async functions.
 
 
 For various JavaScript libraries or frameworks, each member of Plugins[] in CodeGen.json is mapped to the following:
@@ -307,29 +310,15 @@ For various JavaScript libraries or frameworks, each member of Plugins[] in Code
 	}
 ```
 
-### For .NET client API
+`TargetDir` is an absolute path or relative path to the running instance of the Web API project. 
 
-"ClientLibraryProjectFolderName" is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
-
-"ExcludedControllerNames" is a list of fully qualified controller names that are not exposed to the client API. There may be some API controllers are for Web browsers only, so you don't want them to be exposed to .NET client API.
-
-"GenerateBothAsyncAndSync" indicates whether to generate both async functions and sync functions. By default, if not defined, the code gen will generate only async functions.
-
-### For TypeScript client API
-
-"TypeScriptJQFolder" is an absolute path or relative path to the Web API project. By default, it should has value "Scripts\\ClientApi" so the CodeGen will save the generated client API codes here in the root folder of your Web API project, while the NuGet package had already copied some scaffolding TypeScript codes: HttpClient.ts that the generated codes depend on. If you don't want to deliver client API codes in your Web API deployment, you may simply copy/move the ClientApi folder to elsewhere along with HttpClient.ts. And just make sure your Web API support cross site scripting if you prefer such separation.
-
-"TypeScriptNG2Folder" is an absolute path or relative path to the Web API project. For example, "..\\DemoAngular2\\ClientApi" indicates an Angular 2 project created as a sibling project of the Web API project in the VS sln root; "c:\NG2Projects\MyFantasticSPA" points to your Angular 2 project.
-
-If you don't want to generate client API codes for jQuery or Angular 2, you may simply not define TypeScriptJQFolder or TypeScriptNG2Folder.
-
-The CodeGen generates strongly typed TypeScript interfaces from POCO classes according to "CherryPickingMethods" which is described in the doc comment below:
+CherryPickingMethods: 
 
 ```C#
     /// <summary>
     /// Flagged options for cherry picking in various development processes.
     /// </summary>
-    [Flags](Flags)
+    [Flags]
     public enum CherryPickingMethods
     {
         /// <summary>
