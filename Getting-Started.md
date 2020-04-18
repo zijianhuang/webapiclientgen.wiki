@@ -266,12 +266,14 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 		/// Replace EnsureSuccessStatusCode with EnsureSuccessStatusCodeEx for specific unsuccessful HTTP status handling, which throws YourClientWebApiRequestException.
 		/// </summary>
 		public bool UseEnsureSuccessStatusCodeEx { get; set; }
-
-		public JSPlugin[] Plugins { get; set; }
 	}
 ```
+**Remarks**
 
-Each member of Plugins[] in CodeGen.json is mapped to the following:
+`DIFriendly` is handy when being used with [IHttpClientFactory in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1), and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
+
+
+For various JavaScript libraries or frameworks, each member of Plugins[] in CodeGen.json is mapped to the following:
 ```cs
 	public class JSPlugin
 	{
@@ -304,10 +306,6 @@ Each member of Plugins[] in CodeGen.json is mapped to the following:
 		public bool DataAnnotationsToComments { get; set; }
 	}
 ```
-
-**Remarks**
-
-`DIFriendly` is handy when being used with [IHttpClientFactory in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1), and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
 
 ### For .NET client API
 
