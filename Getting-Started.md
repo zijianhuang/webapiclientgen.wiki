@@ -200,11 +200,12 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 		public int? CherryPickingMethods { get; set; }
 	}
 ```
+You should define either DataModelAssemblyNames  or DataModels, not both.
 
 "ClientApiOutputs" in CodeGen.json is mapped to the following:
 ```cs
 	/// <summary>
-	/// Client APIs as output for C#, jQuery and NG etc. Mapped to "ClientApiOutputs" in CodeGen.json.
+	/// Client APIs as output for C#. Mapped to "ClientApiOutputs" in CodeGen.json.
 	/// </summary>
 	public class CodeGenOutputs
 	{
@@ -251,12 +252,13 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 		public string ContainerNameSuffix { get; set; }
 
 		/// <summary>
-		/// System.ComponentModel.DataAnnotations attributes are to be copied over, including Required, Range, MaxLength, MinLength and StringLength
+		/// System.ComponentModel.DataAnnotations attributes are to be copied over, including Required, Range, MaxLength, MinLength and StringLength.
 		/// </summary>
 		public bool DataAnnotationsEnabled { get; set; }
 
 		/// <summary>
-		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression.
+		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, 
+		/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression..
 		/// </summary>
 		public bool DataAnnotationsToComments { get; set; }
 
@@ -277,6 +279,9 @@ Each member of Plugins[] in CodeGen.json is mapped to the following:
 
 		public string TargetDir { get; set; }
 
+		/// <summary>
+		/// Name of TypeScript file to be geneated under TargetDir.
+		/// </summary>
 		public string TSFile { get; set; }
 
 		/// <summary>
@@ -292,8 +297,12 @@ Each member of Plugins[] in CodeGen.json is mapped to the following:
 		public string ClientNamespaceSuffix { get; set; } = ".Client";
 
 		public string ContainerNameSuffix { get; set; }
-	}
 
+		/// <summary>
+		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression.
+		/// </summary>
+		public bool DataAnnotationsToComments { get; set; }
+	}
 ```
 
 **Remarks**
