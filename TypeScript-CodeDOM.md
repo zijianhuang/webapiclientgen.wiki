@@ -50,7 +50,7 @@ CodeVariableReferenceExpression
 
 ```
 
-Fonlow.TypeScriptCodeDom.TypeScriptCodeProvider supports major TypeScript language features, good enough for generate data models and strongly typed client API codes. Only a [small portion of CodeObject derived classes](small-portion-of-CodeObject-derived-classes) are not supported.
+Fonlow.TypeScriptCodeDom.TypeScriptCodeProvider supports major TypeScript language features, good enough for generating data models and strongly typed client API codes. Only a [small portion of CodeObject derived classes](small-portion-of-CodeObject-derived-classes) are not supported.
 
 * [Getting started with TypeScript CodeDOM](Getting-started-with-TypeScript-CodeDOM)
 
