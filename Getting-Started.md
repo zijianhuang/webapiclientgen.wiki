@@ -204,10 +204,38 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 
 "ClientApiOutputs" in CodeGen.json is mapped to the following:
 ```cs
+	public class ModelGenOutputs
+	{
+		public string CSClientNamespaceSuffix { get; set; } = ".Client";
+
+		/// <summary>
+		/// System.ComponentModel.DataAnnotations attributes are to be copied over, including Required, Range, MaxLength, MinLength and StringLength.
+		/// </summary>
+		public bool DataAnnotationsEnabled { get; set; }
+
+		/// <summary>
+		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, 
+		/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression..
+		/// </summary>
+		public bool DataAnnotationsToComments { get; set; }
+
+		/// <summary>
+		/// Generated data types will be decorated with DataContractAttribute and DataMemberAttribute.
+		/// </summary>
+		public bool DecorateDataModelWithDataContract { get; set; }
+
+		/// <summary>
+		/// When DecorateDataModelWithDataContract is true, this is the namespace of DataContractAttribute. For example, "http://mybusiness.com/09/2019
+		/// </summary>
+		public string DataContractNamespace { get; set; }
+
+		public bool DecorateDataModelWithSerializable { get; set; }
+	}
+
 	/// <summary>
 	/// Client APIs as output for C#. Mapped to "ClientApiOutputs" in CodeGen.json.
 	/// </summary>
-	public class CodeGenOutputs
+	public class CodeGenOutputs : ModelGenOutputs
 	{
 		/// <summary>
 		/// Assuming the client API project is the sibling of Web API project. Relative path to the running instance of the WebApi project should be fine.
@@ -224,10 +252,10 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 		/// </summary>
 		public bool GenerateBothAsyncAndSync { get; set; }
 
-		/// <summary>
-		/// Container class's constructor is with HttpClient parameter only and the HttpClient should be initialized with BaseAddress in app codes
-		/// </summary>
-		public bool DIFriendly { get; set; }
+		///// <summary>
+		///// Container class's constructor is with HttpClient parameter only and the HttpClient should be initialized with BaseAddress in app codes
+		///// </summary>
+		//public bool DIFriendly { get; set; }
 
 		/// <summary>
 		/// Whether the Web API return string as string, rather than JSON object which is a double quoted string.
@@ -242,8 +270,6 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 		/// </summary>
 		public bool? CamelCase { get; set; }
 
-		public string CSClientNamespaceSuffix { get; set; } = ".Client";
-
 		/// <summary>
 		/// Each controller is mapped into a container class to contain client API functions matching controller operations.
 		/// By default the container is named after the controller name, for example, service class ValuesController will result in client container class Values.
@@ -252,20 +278,16 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 		public string ContainerNameSuffix { get; set; }
 
 		/// <summary>
-		/// System.ComponentModel.DataAnnotations attributes are to be copied over, including Required, Range, MaxLength, MinLength and StringLength.
-		/// </summary>
-		public bool DataAnnotationsEnabled { get; set; }
-
-		/// <summary>
-		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, 
-		/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression..
-		/// </summary>
-		public bool DataAnnotationsToComments { get; set; }
-
-		/// <summary>
 		/// Replace EnsureSuccessStatusCode with EnsureSuccessStatusCodeEx for specific unsuccessful HTTP status handling, which throws YourClientWebApiRequestException.
 		/// </summary>
 		public bool UseEnsureSuccessStatusCodeEx { get; set; }
+
+		/// <summary>
+		/// Function parameters contain a callback to handle HTTP request headers
+		/// </summary>
+		public bool HandleHttpRequestHeaders { get; set; }
+
+		public JSPlugin[] Plugins { get; set; }
 	}
 ```
 **Remarks**
@@ -274,6 +296,7 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 * `ClientLibraryProjectFolderName` is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
 * `ExcludedControllerNames` is a list of fully qualified controller names that are not exposed to the client API. There may be some API controllers are for Web browsers only, so you don't want them to be exposed to .NET client API.
 * `GenerateBothAsyncAndSync` indicates whether to generate both async functions and sync functions. By default, if not defined, the code gen will generate only async functions.
+* `DecorateDataModelWithDataContract` is handy when the client data models will be used in a service broker and you are going to generate a client API for the broker too, and you prefer to use DataContract for cherry picking.
 
 
 For various JavaScript libraries or frameworks, each member of Plugins[] in CodeGen.json is mapped to the following:
