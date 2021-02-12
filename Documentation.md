@@ -24,3 +24,4 @@
 * [Good References with TS](Good-References-with-TS)
 * [Migration from WebApiClientGen v2.8 to v3.0](Migration-28-30)
 * [Open API to Client Codes](Open-API-to-Client-Codes)
+* [Fine Grained HTTP Exceptions Handling](https://github.com/zijianhuang/openapiclientgen/wiki/Fine-Grained-HTTP-Exceptions-Handling)
