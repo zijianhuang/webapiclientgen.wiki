@@ -23,7 +23,7 @@ And the options could be described by this enum type:
     /// <summary>
     /// Flagged options for cherry picking in various development processes.
     /// </summary>
-    [Flags](Flags)
+    [Flags]
     public enum CherryPickingMethods
     {
         /// <summary>
