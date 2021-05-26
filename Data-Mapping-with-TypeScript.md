@@ -78,7 +78,7 @@ In Javascript, the key of an indexer must be string.
 
 ## Nullable or Required
 
-By default, all members generated in a TypeScript interface are optional, unless the members in the .NET classes are decorated with one of the following:
+By default, all members generated in a TypeScript interface are optional/nullable, unless the members in the .NET classes are decorated with one of the following:
 ```C#
 [DataMember(IsRequired =true)]
 ...
@@ -87,6 +87,10 @@ By default, all members generated in a TypeScript interface are optional, unless
 [Required]
 ...
 ```
+
+**Remarks:**
+
+In contrast, in generated C# codes, whether a value type property is nullable is matching to the respective property in the service model. In JavaScript, all properties are basically reference types, and an object initialization like `const someone: Person = {}` has all properties undefined, while in C# or other high level programming language, runtime will initialize all properties of a newly created typed object.
 
 ## Stream
 
