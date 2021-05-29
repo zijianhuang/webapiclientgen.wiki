@@ -252,11 +252,6 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 		/// </summary>
 		public bool GenerateBothAsyncAndSync { get; set; }
 
-		///// <summary>
-		///// Container class's constructor is with HttpClient parameter only and the HttpClient should be initialized with BaseAddress in app codes
-		///// </summary>
-		//public bool DIFriendly { get; set; }
-
 		/// <summary>
 		/// Whether the Web API return string as string, rather than JSON object which is a double quoted string.
 		/// </summary>
@@ -299,11 +294,7 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 ```
 **Remarks**
 
-* `DIFriendly` is handy when being used with [IHttpClientFactory in ASP.NET Core](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/http-requests?view=aspnetcore-3.1), and each container class of HTTP client functions is actually a typed client which constructor accepts an `HttpClient` parameter.
-* `ClientLibraryProjectFolderName` is the folder name of the client API library project, assumed to be the sibling project of the Web API project. 
-* `ExcludedControllerNames` is a list of fully qualified controller names that are not exposed to the client API. There may be some API controllers are for Web browsers only, so you don't want them to be exposed to .NET client API.
-* `GenerateBothAsyncAndSync` indicates whether to generate both async functions and sync functions. By default, if not defined, the code gen will generate only async functions.
-* `DecorateDataModelWithDataContract` is handy when the client data models will be used in a service broker and you are going to generate a client API for the broker too, and you prefer to use DataContract for cherry picking.
+Please check [Settings Explained](Settings-Explained) for more details and contexts.
 
 
 For various JavaScript libraries or frameworks, each member of Plugins[] in CodeGen.json is mapped to the following:
