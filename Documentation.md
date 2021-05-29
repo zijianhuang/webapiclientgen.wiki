@@ -1,5 +1,6 @@
 * [Recommended Practices](Recommended-Practices)
 * **[Getting Started](Getting-Started)**
+* [Settings Explained](Settings-Explained)
 * [Using the Client API](Using-the-Client-API)
 * [Data Mapping with TypeScript](Data-Mapping-with-TypeScript)
 * [Tricky Array](Tricky-Array)
