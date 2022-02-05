@@ -3,29 +3,30 @@
 ## Simple Types
 The following code snippet may illustrate the mapping between .NET simple types and TypeScript types.
 ```C#
-        static readonly Dictionary<string, string> typeMap = new Dictionary<string, string>()
-        {
-            {typeof(int).FullName, "number"},
-            {typeof(uint).FullName, "number"},
-            {typeof(long).FullName, "number"},
-            {typeof(ulong).FullName, "number"},
-            {typeof(short).FullName, "number"},
-            {typeof(ushort).FullName, "number"},
-            {typeof(float).FullName, "number"},
-            {typeof(double).FullName, "number"},
-            {typeof(decimal).FullName, "number"},
-            {typeof(byte).FullName, "number"},
-            {typeof(sbyte).FullName, "number"},
-            {typeof(string).FullName, "string"},
-            {typeof(char).FullName, "string"},
-            {typeof(Guid).FullName, "string"},
-            {typeof(bool).FullName, "boolean"},
-            {typeof(void).FullName, "void"},
-            {typeof(object).FullName, "any"},
-            {typeof(DateTime).FullName, "Date"},
-            {typeof(DateTimeOffset).FullName, "Date"},
-            //TimeSpan is not so supported in Javascript
-        };
+static readonly Dictionary<string, string> typeMap = new Dictionary<string, string>()
+{
+	{typeof(int).FullName, "number"},
+	{typeof(uint).FullName, "number"},
+	{typeof(long).FullName, "number"},
+	{typeof(ulong).FullName, "number"},
+	{typeof(short).FullName, "number"},
+	{typeof(ushort).FullName, "number"},
+	{typeof(float).FullName, "number"},
+	{typeof(double).FullName, "number"},
+	{typeof(decimal).FullName, "number"},
+	{typeof(byte).FullName, "number"},
+	{typeof(sbyte).FullName, "number"},
+	{typeof(string).FullName, "string"},
+	{typeof(char).FullName, "string"},
+	{typeof(Guid).FullName, "string"},
+	{typeof(bool).FullName, "boolean"},
+	{typeof(void).FullName, "void"},
+	{typeof(object).FullName, "any"},
+	{typeof(DateTime).FullName, "Date"},
+	{typeof(DateTimeOffset).FullName, "Date"},
+	{typeof(DateOnly).FullName, "Date"},
+	{typeof(Uri).FullName, "string"},
+};
 ```
 
 ## Array
