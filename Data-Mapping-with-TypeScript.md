@@ -29,6 +29,10 @@ static readonly Dictionary<string, string> typeMap = new Dictionary<string, stri
 };
 ```
 
+**Remarks**
+
+DateOnly is introduced in .NET 6, however, not matured enough for prime time in ASP.NET applications without patching at the application level. Some POST calls to ASP.NET Web API may fail due to the default serialization of [DateOnly is over complex](Handle Date Only).
+
 ## Array
 In addition to CLR array, the types illustrated in the following code snippet are translated into TypeScript array.
 
