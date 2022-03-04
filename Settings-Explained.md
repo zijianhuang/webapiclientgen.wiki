@@ -144,6 +144,42 @@ public bool StringAsString { get; set; }
 
 Your Web API should have consistent behavior of serializing strings, text or JSON object.
 
+When StringAsString is true, the generated codes:
+
+C#
+```c#
+var stream = await responseMessage.Content.ReadAsStreamAsync();
+using (System.IO.StreamReader streamReader = new System.IO.StreamReader(stream))
+{
+	return streamReader.ReadToEnd();;
+}
+```
+
+TypeScript
+```js
+getABCDE(headersHandler?: () => HttpHeaders): Observable<string> {
+	return this.http.get(this.baseUri + 'api/SuperDemo/String', { headers: headersHandler ? headersHandler() : undefined, responseType: 'text' });
+}
+```
+
+When StringAsString is false, the generated codes:
+
+C#
+```c#
+var stream = await responseMessage.Content.ReadAsStreamAsync();
+using (JsonReader jsonReader = new JsonTextReader(new System.IO.StreamReader(stream)))
+{
+	return jsonReader.ReadAsString();
+}
+```
+
+TypeScript
+```js
+getABCDE(headersHandler?: () => HttpHeaders): Observable<string> {
+	return this.http.get<string>(this.baseUri + 'api/SuperDemo/String', { headers: headersHandler ? headersHandler() : undefined });
+}
+```
+
 ### CamelCase
 ```c#
 /// <summary>
