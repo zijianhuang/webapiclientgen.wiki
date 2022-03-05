@@ -180,6 +180,17 @@ getABCDE(headersHandler?: () => HttpHeaders): Observable<string> {
 }
 ```
 
+**Remarks:**
+
+How ASP.NET Core responds with string data may depend on multiple factors. According to [MS Docs](https://docs.microsoft.com/en-us/aspnet/core/web-api/advanced/formatting?view=aspnetcore-6.0#browsers-and-content-negotiation):
+
+By default, when the framework detects that the request is coming from a browser:
+
+The Accept header is ignored.
+The content is returned in JSON, unless otherwise configured.
+This approach provides a more consistent experience across browsers when consuming APIs.
+
+
 ### CamelCase
 ```c#
 /// <summary>
