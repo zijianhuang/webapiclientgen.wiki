@@ -142,6 +142,7 @@ Occasionally you may find using block calls may be more convenient, then you may
 public bool StringAsString { get; set; }
 ```
 
+ASP.NET Core Web API by default returns objects as JSON object, and string as `text/plain`.
 Your Web API should have consistent behavior of serializing strings, text or JSON object.
 
 When StringAsString is true, the generated codes:
