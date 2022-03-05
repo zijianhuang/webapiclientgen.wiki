@@ -190,6 +190,7 @@ The Accept header is ignored.
 The content is returned in JSON, unless otherwise configured.
 This approach provides a more consistent experience across browsers when consuming APIs.
 
+Content negotiation is implemented by ObjectResult. Your Web API function with string as return type will by default return a string as JSON object, that is, with double quotes.
 
 ### CamelCase
 ```c#
