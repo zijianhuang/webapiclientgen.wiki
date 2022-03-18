@@ -198,6 +198,13 @@ StringAsString is an option for .NET Core Web API which will return text/plain s
 		public string AssemblyName { get; set; }
 
 		public int? CherryPickingMethods { get; set; }
+
+		/// <summary>
+		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, 
+		/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression.
+		/// If defined, overwrite the global setting in ModelGenOutputs; if not defined, follow the global setting.
+		/// </summary>
+		public bool? DataAnnotationsToComments { get; set; }
 	}
 ```
 You should define either DataModelAssemblyNames  or DataModels, not both.
@@ -206,6 +213,9 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 ```cs
 	public class ModelGenOutputs
 	{
+		/// <summary>
+		/// The naming of namespace is after the controller's namespace. To distinguish from the server side namespace, it is better to add a suffix like ".Client". The default is ".Client".
+		/// </summary>
 		public string CSClientNamespaceSuffix { get; set; } = ".Client";
 
 		/// <summary>
@@ -215,7 +225,7 @@ You should define either DataModelAssemblyNames  or DataModels, not both.
 
 		/// <summary>
 		/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, 
-		/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression..
+		/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression.
 		/// </summary>
 		public bool DataAnnotationsToComments { get; set; }
 
