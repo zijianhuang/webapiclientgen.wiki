@@ -45,11 +45,19 @@ public class DataModel
 	public string AssemblyName { get; set; }
 
 	public int? CherryPickingMethods { get; set; }
-}
 
+	/// <summary>
+	/// System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, 
+	/// including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression.
+	/// If defined, overwrite the global setting in ModelGenOutputs; if not defined, follow the global setting.
+	/// </summary>
+	public bool? DataAnnotationsToComments { get; set; }
+}
 ```
 
 The server side data models may be used for various purposes and different serialization methods. With `DataModels` you may define a set cherry picking methods for each data model assembly.
+
+If the data model assembly has doc comment describing data annotation attributes, you may want to set DataAnnotationsToComments to false. This is particularly useful when you use OpenApiClientGen to generate a client API for service C, and the client API contains data annotation attributes and respective doc comments. Then you use the client API for service C to build a broker service. When generating client API for the broker service, you want to copy data annotation attributes of service models over through `DataAnnotationsEnabled=true` and `DataAnnotationsToComments=true`. Having `DataAnnotationsToComments =false` avoids duplicating doc comments describing data annotations.
 
 ## ClientApiOutputs (Applied to C# only)
 
