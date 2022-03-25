@@ -328,4 +328,36 @@ public async Task<BulkBillStoreForwardResponseType> BulkBillStoreForwardSpeciali
 
 	var responseMessage = await client.SendAsync(httpRequestMessage);
 ```
-
+### CancellationTokenEnabled 
+```c#
+/// <summary>
+/// Allow cancellation in Send
+/// </summary>
+public bool CancellationTokenEnabled { get; set; }
+```
+Generated codes look like:
+```c#
+public async Task AddPetAsync(Pet requestBody, System.Threading.CancellationToken cancellationToken)
+{
+	var requestUri = "pet";
+	using (var httpRequestMessage = new HttpRequestMessage(HttpMethod.Post, requestUri))
+	{
+	using (var requestWriter = new System.IO.StringWriter())
+	{
+	var requestSerializer = JsonSerializer.Create(jsonSerializerSettings);
+	requestSerializer.Serialize(requestWriter, requestBody);
+	var content = new StringContent(requestWriter.ToString(), System.Text.Encoding.UTF8, "application/json");
+	httpRequestMessage.Content = content;
+	var responseMessage = await client.SendAsync(httpRequestMessage, cancellationToken);
+	try
+	{
+		responseMessage.EnsureSuccessStatusCodeEx();
+	}
+	finally
+	{
+		responseMessage.Dispose();
+	}
+	}
+	}
+}
+```
