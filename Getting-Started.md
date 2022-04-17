@@ -67,6 +67,18 @@ namespace Fonlow.WebApiClientGen
 
 The CodeGenController should be available only during development in the debug build, since the client API should be generated once for each version of the Web API.
 
+And in the service startup codes, ensure the following:
+```c#
+services.AddControllers(
+	options =>
+	{
+#if DEBUG
+		options.Conventions.Add(new Fonlow.CodeDom.Web.ApiExplorerVisibilityEnabledConvention());
+
+#endif
+	}
+)
+```
 
 **Hints**
 
