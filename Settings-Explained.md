@@ -126,6 +126,8 @@ IDictionary<T> and its derived types will always be mapped to respective types. 
 
 ### MaybeNullAttributeOnMethod
 
+When this setting is on along with HelpStrictMode=true, the return type of API functions associated with MaybeNullAttribute has an alternative type null, so to signal client codes that the return may be null, and the return type of all other functions will be without an alternative type null.
+
 Generally your Web API functions should avoid returning null value/object. However, there may be legitimate reasons why you would return a null string, or a null object. In such cases, it would be good to give some signal to the client programmers in addition to your doc comments. While [System.Diagnostics.CodeAnalysis.MaybeNullAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.maybenullattribute) is designed for Code Analysis upon call stacks in the same call stack, WebApiClientGen utilizes this attribute for signaling null value/object in generated TypeScript client API codes. If your TypeScript codes is with StrictMode=true, you will get a TS2531 warning if not checking null first before accessing the property of the returned object.
 
 Web API function:
@@ -173,11 +175,13 @@ public DemoWebApi.Controllers.Client.Hero GetHero(long id, Action<System.Net.Htt
 
 While the attribute decorated on the API function will probably never trigger any CA warning since no other function shall call this API function, the attribute will be replicated in the C# client API codes. [The global nullable context does not apply for generated code files](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references), and the usual call stacks in the clients codes won't trigger a compiler warning anyway. However, the attribute is still good for generating TypeScript codes from the C# client API codes if you are developing a broker service.
 
-MaybeNullAttributeOnMethod  should be exclusive to MaybeNullAttributeOnMethod. if NotNullAttributeOnMethod and MaybeNullAttributeOnMethod are both declared, MaybeNullAttributeOnMethod wins. This is because a decent API design should minimize returning null. 
+MaybeNullAttributeOnMethod should be exclusive to MaybeNullAttributeOnMethod. If NotNullAttributeOnMethod and MaybeNullAttributeOnMethod are both declared, MaybeNullAttributeOnMethod wins. This is because a decent API design should minimize returning null. 
 
 ### NotNullAttributeOnMethod
 
-If for some reasons your API functions mostly return null, you may use this to decorated some functions that never return null. This should be exclusive to NotNullAttributeOnMethod.
+If for some reasons your API functions mostly return null, you may use this to decorated some functions that never return null. When this setting is on, the return type of TypeScript client API function is always with alternative type null, except those associated with NotNullAttribute.
+
+NotNullAttributeOnMethod should be exclusive to MaybeAttributeOnMethod.
 
 ### ClientLibraryProjectFolderName and FileName
 ```c#
