@@ -126,13 +126,28 @@ IDictionary<T> and its derived types will always be mapped to respective types. 
 
 ### MaybeNullAttributeOnMethod
 
-Generally your Web API functions should avoid returning null value/object. However, there may be legitimate reasons why you would return a null string, or a null object. In such cases, it would be good to give some signal to the client programmers in addition to your doc comments. While `[System.Diagnostics.CodeAnalysis.MaybeNullAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.maybenullattribute) is designed for Code Analysis upon call stacks in the same call stack, WebApiClientGen utilizes this attribute for signaling null value/object in generated TypeScript client API codes. If your TypeScript codes is with StrictMode=true, you will get a TS2531 warning if not checking null first before accessing the property of the returned object.
+Generally your Web API functions should avoid returning null value/object. However, there may be legitimate reasons why you would return a null string, or a null object. In such cases, it would be good to give some signal to the client programmers in addition to your doc comments. While [System.Diagnostics.CodeAnalysis.MaybeNullAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.codeanalysis.maybenullattribute) is designed for Code Analysis upon call stacks in the same call stack, WebApiClientGen utilizes this attribute for signaling null value/object in generated TypeScript client API codes. If your TypeScript codes is with StrictMode=true, you will get a TS2531 warning if not checking null first before accessing the property of the returned object.
 
+Web API function:
+```cs
+[HttpGet("{id}")]
+[ActionName("GetHero")]
+[return: System.Diagnostics.CodeAnalysis.MaybeNull]
+public Hero Get(long id)
+{
+	_ = HeroesData.Instance.Dic.TryGetValue(id, out Hero r);
+	return r;
+}
+```
+
+Generated TypeScript codes:
 ```js
 getHero(id?: number, headersHandler?: () => HttpHeaders): Observable<DemoWebApi_Controllers_Client.Hero | null> {
 	return this.http.get<DemoWebApi_Controllers_Client.Hero | null>(this.baseUri + 'api/Heroes/' + id, { headers: headersHandler ? headersHandler() : undefined });
 }
 ```
+
+At the mean time, all other functions without 
 
 ![TS2532 warning](https://github.com/zijianhuang/webapiclientgen/blob/gh-pages/media/Screenshot%202022-07-15%20115132.jpg)
 
@@ -150,18 +165,19 @@ or Visual Studio IDE or alike with do some fix for you, like:
 
 In the generated C# codes, you will see:
 ```cs
-[HttpGet("{id}")]
-[ActionName("GetHero")]
-[return: System.Diagnostics.CodeAnalysis.MaybeNull]
-public Hero Get(long id)
+[return: System.Diagnostics.CodeAnalysis.MaybeNullAttribute()]
+public DemoWebApi.Controllers.Client.Hero GetHero(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 {
-	_ = HeroesData.Instance.Dic.TryGetValue(id, out Hero r);
-	return r;
-}
+    ......
 ```
 
-While the attribute decorated on the API function will probably never trigger any CA warning since no other function shall call this API function, the attribute will be replicated in the C# client API codes. And "(The global nullable context does not apply for generated code files)[https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references]", and the usual call stacks in the clients codes won't trigger a compiler warning anyway. However, the attribute is still good for generating TypeScript codes from the C# client API codes if you are developing a broker service.
+While the attribute decorated on the API function will probably never trigger any CA warning since no other function shall call this API function, the attribute will be replicated in the C# client API codes. [The global nullable context does not apply for generated code files](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references), and the usual call stacks in the clients codes won't trigger a compiler warning anyway. However, the attribute is still good for generating TypeScript codes from the C# client API codes if you are developing a broker service.
 
+MaybeNullAttributeOnMethod  should be exclusive to MaybeNullAttributeOnMethod. if NotNullAttributeOnMethod and MaybeNullAttributeOnMethod are both declared, MaybeNullAttributeOnMethod wins. This is because a decent API design should minimize returning null. 
+
+### NotNullAttributeOnMethod
+
+If for some reasons your API functions mostly return null, you may use this to decorated some functions that never return null. This should be exclusive to NotNullAttributeOnMethod.
 
 ### ClientLibraryProjectFolderName and FileName
 ```c#
