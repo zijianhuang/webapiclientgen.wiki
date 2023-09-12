@@ -14,7 +14,7 @@ WebApiClientGen is focused on Strong Typed Web API, while some Web APIs not stro
 
 **Hints**
 
-It is recommended to decorate respective controller with `[ApiExplorerSettings(IgnoreApi = true)]` instead.
+It is recommended to decorate respective controllers with `[ApiExplorerSettings(IgnoreApi = true)]` instead.
 
 ### DataModelAssemblyNames and CherryPickingMethods
 ```c#
