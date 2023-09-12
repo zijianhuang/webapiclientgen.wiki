@@ -12,6 +12,10 @@ public string[] ExcludedControllerNames { get; set; }
 
 WebApiClientGen is focused on Strong Typed Web API, while some Web APIs not strongly typed. Thus this setting excludes them, otherwise, the generated codes are not usable. For such APIs, it is better to hand craft client codes according to their dynamic behaviors.
 
+**Hints**
+
+It is recommended to decorate respective controller with `[ApiExplorerSettings(IgnoreApi = true)]` instead.
+
 ### DataModelAssemblyNames and CherryPickingMethods
 ```c#
 /// <summary>
