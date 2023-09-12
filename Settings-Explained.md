@@ -281,6 +281,15 @@ public bool? CamelCase { get; set; }
 
 Generally camel casing is preferred.
 
+### UseSystemTextJson
+
+```c#
+/// <summary>
+/// Use System.Text.Json instead of Newtonsoft.Json
+/// </summary>
+public bool UseSystemTextJson { get; set; }
+```
+
 ### ContainerNameSuffix
 ```c#
 /// <summary>
