@@ -1,4 +1,34 @@
-["As of Angular 14-16, reactive forms are strictly typed by default."](https://angular.io/guide/typed-forms), however, constructing typed FormGroup in TypeScript codes is still a manual process. Before the Angular team would develop respective features, WebApiClientGen can generate client API codes that generate FormGroups which include validation codes according to annotation attributes decorating class properties or fields. For examples:
+["As of Angular 14-16, reactive forms are strictly typed by default."](https://angular.io/guide/typed-forms), however, constructing typed FormGroup in TypeScript codes is still a manual process. Before the Angular team would develop respective features, WebApiClientGen can generate client API codes that generate FormGroups which include validation codes according to annotation attributes decorating class properties or fields. 
+
+## Mappings
+
+### Validations
+| Attribute | NG Validators |
+| --- | --- |
+| Required | required |
+| MaxLength | maxLength |
+| MinLength | minLength |
+| StringLength | minLength maxLength if each is greater than zero|
+| Range | min max if Maximum or Minimum is defined |
+| EmailAddress | email |
+
+### Intentional Limitations
+
+Property or field of nested complex objects is not supported.
+
+Property of field of array is not supported.
+
+Default value of property is not supported, and [System.ComponentModel.DefaultValueAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.defaultvalueattribute) is not supported.  #136
+
+### Limitations
+
+The data models particularly with nested structure may not have one to one mapping to the UI/UX design. 
+
+Array is not supported.
+
+
+
+For examples:
 
 **Declarative info of data constraints in C#**
 ```c#
@@ -116,32 +146,6 @@
 
 	}
 ```
-
-## Mappings
-
-### Validations
-| Attribute | NG Validators |
-| --- | --- |
-| Required | required |
-| MaxLength | maxLength |
-| MinLength | minLength |
-| StringLength | minLength maxLength if each is greater than zero|
-| Range | min max if Maximum or Minimum is defined |
-| EmailAddress | email |
-
-### Intentional Limitations
-
-Property or field of nested complex objects is not supported.
-
-Property of field of array is not supported.
-
-Default value of property is not supported, and System.ComponentModel.DefaultValueAttribute is not supported, because the default value is a service side concern. That is, if the client does not provide a value, the service will use the default value.
-
-### Limitations
-
-The data models particularly with nested structure may not have one to one mapping to the UI/UX design. 
-
-### Limitations
 
 
 
