@@ -21,7 +21,7 @@
 * [Swagger/AutoREST vs. WebApiClientGen](http://webandlife.blogspot.com.au/2015/12/swaggerautorest-vs-webapiclientgen.html)
 * [Compare with TypeLITE and TypeWriter](Compare-with-TypeLITE-and-TypeWriter)
 * [Support Xamarin](Support-Xamarin)
-* [Angular Reactive Forms](Angular-Reactive-Forms]
+* [Angular Reactive Forms](Angular-Reactive-Forms)
 * [Good References](Good-References)
 * [Good References with TS](Good-References-with-TS)
 * [Migration from WebApiClientGen v2.8 to v3.0](Migration-28-30)
