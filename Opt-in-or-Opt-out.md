@@ -92,3 +92,11 @@ public class HeroesController : ControllerBase
 
 ```
 Then there's no need to add ApiExplorerVisibilityEnabledConvention.
+
+## In the .NET Core Landscape
+
+WebApiClientGen was initially developed for .NET Framework in 2015. DataContractAttribute and DataMemberAttribute etc. were chosen for opt-in cherry-picking of data types because:
+1. These attributes are looking cleaner and more universal than the other XML/JSON related attributes.
+2. If you want to publish JSON based Web API and SOAP Web services, the same data models could be reused easily.
+
+In the .NET Core landscape, WCF service is no longer officially supported by Microsoft in favour of gPRC, however, DataContractAttribute is more semantically conforming to "[Design by Contract](https://en.wikipedia.org/wiki/Design_by_contract)".
