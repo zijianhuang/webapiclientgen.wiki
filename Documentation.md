@@ -10,7 +10,7 @@
 * [Enum](Enum)
 * [Array as HTTP query](Array-Http-Query)
 * [Required or Optional](Required-or-Optional)
-* [Required, Optional or Nullable]
+* [Required, Optional or Null in TypeScript](Required-Optional-Nullable)
 * [ActionNameAttribute for Alternative Client Function Name](ActionNameAttribute)
 * [Opt-in or opt-out?](Opt-in-or-opt-out)
 * [camelCasing or PascalCasing?](camelCasing-or-PascalCasing)
