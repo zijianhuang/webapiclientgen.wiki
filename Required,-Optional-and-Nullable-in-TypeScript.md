@@ -105,3 +105,13 @@ If a field is of simple types, like string, Date, number and enum etc., the gene
 ```js
 field?: FieldType | null
 ```
+
+If a field is of Array, the generated:
+```js
+field?: Array<ElementType>;
+```
+
+If a field of of complex types, like composited types and dictionary etc., the generated:
+```js
+field?: ComplexType;
+```
