@@ -11,6 +11,7 @@
 | StringLength | minLength maxLength if each is greater than zero|
 | Range | min max if Maximum or Minimum is defined |
 | EmailAddress | email |
+| RegularExpression | pattern |
 
 ### Intentional Limitations
 
@@ -20,13 +21,21 @@ Property of field of array is not supported.
 
 Default value of property is not supported, and [System.ComponentModel.DefaultValueAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.defaultvalueattribute) is not supported.  #136
 
-### Limitations
+If you want a FormGroup with nested FormGroups and FormArrays, it is fairly easy to implement at the application codes level, for example:
 
-The data models particularly with nested structure may not have one to one mapping to the UI/UX design. 
+```js
+export interface HeroWithNestedFormProperties extends DemoWebApi_Controllers_Client.HeroFormProperties {
+    address?: FormGroup<DemoWebApi_DemoData_Client.AddressFormProperties>,
+    phoneNumbers?: FormArray<FormGroup<DemoWebApi_DemoData_Client.PhoneNumberFormProperties>>,
+}
 
-Array is not supported.
-
-
+export function CreateHeroWithNestedFormGroup() {
+    const fg: FormGroup<HeroWithNestedFormProperties> = DemoWebApi_Controllers_Client.CreateHeroFormGroup();
+    fg.controls.address = DemoWebApi_DemoData_Client.CreateAddressFormGroup();
+    fg.controls.phoneNumbers = new FormArray<FormGroup<DemoWebApi_DemoData_Client.PhoneNumberFormProperties>>([]);
+    return fg;
+}
+```
 
 ## Examples
 
