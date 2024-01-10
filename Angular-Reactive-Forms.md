@@ -1,5 +1,7 @@
 ["As of Angular 14-16, reactive forms are strictly typed by default."](https://angular.io/guide/typed-forms), however, constructing typed FormGroup in TypeScript codes is still a manual process. Before the Angular team would develop respective features, WebApiClientGen can generate client API codes that generate FormGroups which include validation codes according to annotation attributes decorating class properties or fields. 
 
+Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core Web API](https://www.codeproject.com/Articles/5374226/Generate-Typed-FormGroup-of-Angular-Reactive-Forms)" provides more details about application programming with the generated codes.
+
 ## Mappings
 
 ### Validations
@@ -19,7 +21,7 @@ Property or field of nested complex objects is not supported.
 
 Property of field of array is not supported.
 
-Default value of property is not supported, and [System.ComponentModel.DefaultValueAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.defaultvalueattribute) is not supported.  #136
+Default value of property is not supported, and [System.ComponentModel.DefaultValueAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.defaultvalueattribute) is not supported.
 
 If you want a FormGroup with nested FormGroups and FormArrays, it is fairly easy to implement at the application codes level, for example:
 
