@@ -1,8 +1,8 @@
 In a typical Web API that deals with business logic rather than only visual effects of AJAX, the POCO classes of domain models may have some members for Entity Framework only, like this one:
 
 ```C#
-    [DataContract(Namespace = Constants.DataNamespace)](DataContract(Namespace-=-Constants.DataNamespace))
-    [Serializable](Serializable)
+    [DataContract(Namespace = Constants.DataNamespace)]
+    [Serializable]
     public class Entity : ITrackableEntity
     {
         public Entity()
@@ -12,8 +12,7 @@ In a typical Web API that deals with business logic rather than only visual effe
             Tags = new List<EntityTagJunction>();
         }
 
-        [DataMember](DataMember)
-        public long Id { get; set; }
+        [DataMember]
         DateTime createdUtc;
 
         public DateTime CreatedUtc
@@ -54,7 +53,7 @@ In a typical Web API that deals with business logic rather than only visual effe
 
         public virtual Owner Owner { get; set; }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string Name { get; set; }
 
         public override string ToString()
@@ -62,7 +61,7 @@ In a typical Web API that deals with business logic rather than only visual effe
             return Name;
         }
 
-        [DataMember](DataMember)
+        [DataMember]
         public string Description { get; set; }
 
 
