@@ -5,8 +5,7 @@
 
 ## TypeScript CodeDOM Features to be implemented in #145
 
-* [CodeNamespaceImport](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.codenamespaceimport?view=dotnet-plat-ext-8.0)
-* currently I am using code snippet.
+* [CodeNamespaceImport](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.codenamespaceimport?view=dotnet-plat-ext-8.0) currently I am using code snippet.
 * [CodePropertySetValueReferenceExpression](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.codepropertysetvaluereferenceexpression?view=dotnet-plat-ext-8.0)
 * [CodeRegionDirective](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.coderegiondirective?view=dotnet-plat-ext-8.0)
 * [CodeRegionMode](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.coderegionmode?view=dotnet-plat-ext-8.0)
