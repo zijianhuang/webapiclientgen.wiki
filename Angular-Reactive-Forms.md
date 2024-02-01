@@ -148,7 +148,7 @@ Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core W
 **Remarks:**
 
 * For .NET long and ulong, the situation could be tricky, as in JavaScript, [Number.MAX_SAFE_INTEGER=9007199254740991](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). It is better to let application programmers decide what to do.
-* If respective member property is of one of these integral types and is decorated by "RangeAttribute", the code gen won't yield validators based on the integral type but "RangeAttribute".
+* If a member property is of one of these integral types and is decorated by "RangeAttribute", the code gen won't yield validators based on the integral type but "RangeAttribute".
 
 [POCO on Web API](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi.DemoDataCore/Entities.cs):
 
