@@ -1,11 +1,11 @@
-["As of Angular 14-16, reactive forms are strictly typed by default."](https://angular.io/guide/typed-forms), however, constructing typed FormGroup in TypeScript codes is still a manual process. Before the Angular team would develop respective features, WebApiClientGen can generate client API codes that generate FormGroups which include validation codes according to annotation attributes decorating class properties or fields. 
+["As of Angular 14-16, reactive forms are strictly typed by default."](https://angular.io/guide/typed-forms), however, constructing typed FormGroup in TypeScript codes is still a manual process. Before the Angular team would develop respective features, WebApiClientGen can generate client API codes that provide typed FormGroups including validation codes according to annotation attributes decorating class properties or fields. 
 
 Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core Web API](https://www.codeproject.com/Articles/5374226/Generate-Typed-FormGroup-of-Angular-Reactive-Forms)" provides more details about application programming with the generated codes.
 
 ## Mappings
 
-### Validations
-| Attribute | NG Validators |
+### .NET Validation Attribute to Angular Validator
+| Attribute | NG Validator |
 | --- | --- |
 | Required | required |
 | MaxLength | maxLength |
@@ -14,6 +14,23 @@ Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core W
 | Range | min max if Maximum or Minimum is defined |
 | EmailAddress | email |
 | RegularExpression | pattern |
+
+### [.NET Integral Numeric Type](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types) to Angular Validator
+
+| Type | NG Validator |
+| --- | --- |
+| sbyte | Validators.min(-127), Validators.max(127) |
+| byte | Validators.min(0), Validators.max(256) |
+| short | Validators.min(-32768), Validators.max(32767) |
+| ushort | Validators.min(0), Validators.max(65535) |
+| int | Validators.min(-2147483648), Validators.max(2147483647) |
+| uint | Validators.min(0), Validators.max(4294967295) |
+
+**Remarks:**
+
+* For .NET long and ulong, the situation could be tricky, as in JavaScript, [Number.MAX_SAFE_INTEGER=9007199254740991](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). It is better to let application programmers decide what to do.
+* If respective member property is of one of these integral types and is decorated by "RangeAttribute", the code gen won't yield validators based on the integral type but "RangeAttribute".
+
 
 ### Intentional Limitations
 
