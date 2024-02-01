@@ -2,6 +2,125 @@
 
 Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core Web API](https://www.codeproject.com/Articles/5374226/Generate-Typed-FormGroup-of-Angular-Reactive-Forms)" provides more details about application programming with the generated codes.
 
+## Examples
+
+**Declarative info of data constraints in C#**
+```c#
+	/// <summary>
+	/// Base class of company and person
+	/// </summary>
+	[DataContract(Namespace = Constants.DataNamespace)]
+	public class Entity
+	{
+		public Entity()
+		{
+			Addresses = new List<Address>();
+		}
+
+		[DataMember]
+		public Guid? Id { get; set; }
+
+		/// <summary>
+		/// Name of the entity.
+		/// </summary>
+		[DataMember(IsRequired =true)]//MVC and Web API does not care
+		[System.ComponentModel.DataAnnotations.Required]//MVC and Web API care about only this
+		[MinLength(2), MaxLength(255)]
+		public string Name { get; set; }
+
+		/// <summary>
+		/// Multiple addresses
+		/// </summary>
+		[DataMember]
+		public IList<Address> Addresses { get; set; }
+
+
+		[DataMember]
+		public virtual ObservableCollection<PhoneNumber> PhoneNumbers { get; set; }
+
+		public override string ToString()
+		{
+			return Name;
+		}
+
+		[DataMember]
+		public Uri Web { get; set; }
+
+		[DataMember, EmailAddress, MaxLength(255)]
+		public string EmailAddress { get; set; }
+	}
+
+	[DataContract(Namespace = Constants.DataNamespace)]
+	public class Person : Entity
+	{
+		[DataMember]
+		public string Surname { get; set; }
+		[DataMember]
+		public string GivenName { get; set; }
+
+		/// <summary>
+		/// Date of Birth.
+		/// This is optional.
+		/// </summary>
+		[DataMember]
+		public DateOnly? DOB { get; set; }
+
+		[DataMember]
+		[DataType(DataType.Date)]
+		public DateTimeOffset? Baptised { get; set; }
+
+		public override string ToString()
+		{
+			return Surname + ", " + GivenName;
+		}
+
+	}
+
+```
+
+**Typed FormGroups generated**
+```js
+	export interface Person extends DemoWebApi_DemoData_Base_Client.Entity {
+
+		/** Data type: Date */
+		baptised?: Date | null;
+
+		/**
+		 * Date of Birth.
+		 * This is optional.
+		 */
+		dob?: Date | null;
+		givenName?: string | null;
+		surname?: string | null;
+	}
+	export interface PersonFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
+
+		/** Data type: Date */
+		baptised: FormControl<Date | null | undefined>,
+
+		/**
+		 * Date of Birth.
+		 * This is optional.
+		 */
+		dob: FormControl<Date | null | undefined>,
+		givenName: FormControl<string | null | undefined>,
+		surname: FormControl<string | null | undefined>,
+	}
+	export function CreatePersonFormGroup() {
+		return new FormGroup<PersonFormProperties>({
+			emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
+			id: new FormControl<string | null | undefined>(undefined),
+			name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
+			web: new FormControl<string | null | undefined>(undefined),
+			baptised: new FormControl<Date | null | undefined>(undefined),
+			dob: new FormControl<Date | null | undefined>(undefined),
+			givenName: new FormControl<string | null | undefined>(undefined),
+			surname: new FormControl<string | null | undefined>(undefined),
+		});
+
+	}
+```
+
 ## Mappings
 
 ### .NET Validation Attribute to Angular Validator
@@ -129,124 +248,6 @@ export function CreateHeroWithNestedFormGroup() {
 }
 ```
 
-## Examples
-
-**Declarative info of data constraints in C#**
-```c#
-	/// <summary>
-	/// Base class of company and person
-	/// </summary>
-	[DataContract(Namespace = Constants.DataNamespace)]
-	public class Entity
-	{
-		public Entity()
-		{
-			Addresses = new List<Address>();
-		}
-
-		[DataMember]
-		public Guid? Id { get; set; }
-
-		/// <summary>
-		/// Name of the entity.
-		/// </summary>
-		[DataMember(IsRequired =true)]//MVC and Web API does not care
-		[System.ComponentModel.DataAnnotations.Required]//MVC and Web API care about only this
-		[MinLength(2), MaxLength(255)]
-		public string Name { get; set; }
-
-		/// <summary>
-		/// Multiple addresses
-		/// </summary>
-		[DataMember]
-		public IList<Address> Addresses { get; set; }
-
-
-		[DataMember]
-		public virtual ObservableCollection<PhoneNumber> PhoneNumbers { get; set; }
-
-		public override string ToString()
-		{
-			return Name;
-		}
-
-		[DataMember]
-		public Uri Web { get; set; }
-
-		[DataMember, EmailAddress, MaxLength(255)]
-		public string EmailAddress { get; set; }
-	}
-
-	[DataContract(Namespace = Constants.DataNamespace)]
-	public class Person : Entity
-	{
-		[DataMember]
-		public string Surname { get; set; }
-		[DataMember]
-		public string GivenName { get; set; }
-
-		/// <summary>
-		/// Date of Birth.
-		/// This is optional.
-		/// </summary>
-		[DataMember]
-		public DateOnly? DOB { get; set; }
-
-		[DataMember]
-		[DataType(DataType.Date)]
-		public DateTimeOffset? Baptised { get; set; }
-
-		public override string ToString()
-		{
-			return Surname + ", " + GivenName;
-		}
-
-	}
-
-```
-
-**Typed FormGroups generated**
-```js
-	export interface Person extends DemoWebApi_DemoData_Base_Client.Entity {
-
-		/** Data type: Date */
-		baptised?: Date | null;
-
-		/**
-		 * Date of Birth.
-		 * This is optional.
-		 */
-		dob?: Date | null;
-		givenName?: string | null;
-		surname?: string | null;
-	}
-	export interface PersonFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
-
-		/** Data type: Date */
-		baptised: FormControl<Date | null | undefined>,
-
-		/**
-		 * Date of Birth.
-		 * This is optional.
-		 */
-		dob: FormControl<Date | null | undefined>,
-		givenName: FormControl<string | null | undefined>,
-		surname: FormControl<string | null | undefined>,
-	}
-	export function CreatePersonFormGroup() {
-		return new FormGroup<PersonFormProperties>({
-			emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
-			id: new FormControl<string | null | undefined>(undefined),
-			name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
-			web: new FormControl<string | null | undefined>(undefined),
-			baptised: new FormControl<Date | null | undefined>(undefined),
-			dob: new FormControl<Date | null | undefined>(undefined),
-			givenName: new FormControl<string | null | undefined>(undefined),
-			surname: new FormControl<string | null | undefined>(undefined),
-		});
-
-	}
-```
 
 ### More Examples of Generated Codes
 
