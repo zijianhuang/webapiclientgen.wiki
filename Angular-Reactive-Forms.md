@@ -31,6 +31,79 @@ Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core W
 * For .NET long and ulong, the situation could be tricky, as in JavaScript, [Number.MAX_SAFE_INTEGER=9007199254740991](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). It is better to let application programmers decide what to do.
 * If respective member property is of one of these integral types and is decorated by "RangeAttribute", the code gen won't yield validators based on the integral type but "RangeAttribute".
 
+[POCO on Web API](https://github.com/zijianhuang/webapiclientgen/blob/master/DemoWebApi.DemoDataCore/Entities.cs):
+
+```c#
+	[DataContract(Namespace = Constants.DataNamespace)]
+	public class IntegralEntity : Entity
+	{
+		[DataMember]
+		public sbyte SByte { get; set; }
+
+		[DataMember]
+		public byte Byte { get; set; }
+
+		[DataMember]
+		public short Short { get; set; }
+
+		[DataMember]
+		public ushort UShort { get; set; }
+
+		[DataMember]
+		public int Int { get; set; }
+
+		[DataMember]
+		public uint UInt { get; set; }
+
+		[Range(-1000, 1000000)]
+		[DataMember]
+		public int ItemCount { get; set; }
+	}
+```
+
+[Typed Reactive Forms:](https://github.com/zijianhuang/webapiclientgen/blob/master/HeroesDemo/src/clientapi/WebApiCoreNG2FormGroupClientAuto.ts)
+
+```ts
+	export interface IntegralEntity extends DemoWebApi_DemoData_Base_Client.Entity {
+		byte?: number | null;
+		int?: number | null;
+
+		/** Range: inclusive between -1000 and 1000000 */
+		itemCount?: number | null;
+		sByte?: number | null;
+		short?: number | null;
+		uInt?: number | null;
+		uShort?: number | null;
+	}
+	export interface IntegralEntityFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
+		byte: FormControl<number | null | undefined>,
+		int: FormControl<number | null | undefined>,
+
+		/** Range: inclusive between -1000 and 1000000 */
+		itemCount: FormControl<number | null | undefined>,
+		sByte: FormControl<number | null | undefined>,
+		short: FormControl<number | null | undefined>,
+		uInt: FormControl<number | null | undefined>,
+		uShort: FormControl<number | null | undefined>,
+	}
+	export function CreateIntegralEntityFormGroup() {
+		return new FormGroup<IntegralEntityFormProperties>({
+			emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
+			id: new FormControl<string | null | undefined>(undefined),
+			name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
+			web: new FormControl<string | null | undefined>(undefined, [Validators.pattern('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)')]),
+			byte: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(256)]),
+			int: new FormControl<number | null | undefined>(undefined, [Validators.min(-2147483648), Validators.max(2147483647)]),
+			itemCount: new FormControl<number | null | undefined>(undefined, [Validators.min(-1000), Validators.max(1000000)]),
+			sByte: new FormControl<number | null | undefined>(undefined, [Validators.min(-127), Validators.max(127)]),
+			short: new FormControl<number | null | undefined>(undefined, [Validators.min(-32768), Validators.max(32767)]),
+			uInt: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(4294967295)]),
+			uShort: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(65535)]),
+		});
+
+	}
+
+```
 
 ### Intentional Limitations
 
