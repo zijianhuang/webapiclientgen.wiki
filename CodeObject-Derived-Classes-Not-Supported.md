@@ -23,7 +23,7 @@ If you need to utilize these CodeDOM features for generating TypeScript codes, p
 1. CodeEntryPointMethod
 1. FieldDirection
 1. CodeTypeConstructor. Static constructor could has another approach as described in https://github.com/Microsoft/TypeScript/issues/265
-1. [CodeNamespaceImport](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.codenamespaceimport?view=dotnet-plat-ext-8.0) currently I am using code snippet.
+1. [CodeNamespaceImport](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.codenamespaceimport?view=dotnet-plat-ext-8.0)
 1. [CodePropertySetValueReferenceExpression](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.codepropertysetvaluereferenceexpression?view=dotnet-plat-ext-8.0)
 1. CodeMemberMethod.TypeParameters
 1. Nested CodeTypeDeclaration
