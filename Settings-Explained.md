@@ -499,3 +499,73 @@ var DemoWebApi_DemoData_Client;
     let AddressType;
 ```
 And the debug build of "NG Build" gives the same. However, the release build will remove these human-readable identifiers / containers.
+
+### DataAnnotationsToComments
+
+System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression. These attributes can decorate class properties, class fields and API function parameters.
+
+Because JavaScript supports only "number" and "BigInt" and C# .NET support rich numeric types, such rich numeric types may be considered as data constraints and validations, the code gen will generate doc comments for such constraints as well.
+
+Service codes:
+```c#
+	[DataContract(Namespace = Constants.DataNamespace)]
+	public class IntegralEntity : Entity
+	{
+		[DataMember]
+		public sbyte SByte { get; set; }
+
+		[DataMember]
+		public byte Byte { get; set; }
+
+		[DataMember]
+		public short Short { get; set; }
+
+		[DataMember]
+		public ushort UShort { get; set; }
+
+		[DataMember]
+		public int Int { get; set; }
+
+		[DataMember]
+		public uint UInt { get; set; }
+
+		[Range(-1000, 1000000)]
+		[DataMember]
+		public int ItemCount { get; set; }
+	}
+```
+
+TypeScript client codes:
+```js
+	export interface IntegralEntity extends DemoWebApi_DemoData_Base_Client.Entity {
+
+		/** Type: byte, 0 to 255 */
+		byte?: number | null;
+
+		/** Type: int, -2,147,483,648 to 2,147,483,647 */
+		int?: number | null;
+
+		/**
+		 * Type: int
+		 * Range: inclusive between -1000 and 1000000
+		 */
+		itemCount?: number | null;
+
+		/** Type: sbyte, -128 to 127 */
+		sByte?: number | null;
+
+		/** Type: short, -32,768 to 32,767 */
+		short?: number | null;
+
+		/** Type: uint, 0 to 4,294,967,295 */
+		uInt?: number | null;
+
+		/** Type: ushort, 0 to 65,535 */
+		uShort?: number | null;
+	}
+```
+
+**References:**
+* [Dealing with Large Integral Numbers in JavaScript for Integral Types of ASP.NET Core Web API](https://www.codeproject.com/Articles/5377807/Dealing-with-large-integral-numbers-in-JavaScript)
+* [Enjoy Rich Integral Types of .NET and Overcome the 53-bit Limitation of JavaScript](https://www.codeproject.com/Articles/5378038/Enjoy-rich-integral-types-of-NET-and-overcome-the)
+
