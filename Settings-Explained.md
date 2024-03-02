@@ -447,3 +447,55 @@ public async Task AddPetAsync(Pet requestBody, System.Threading.CancellationToke
 	}
 }
 ```
+
+## Plugins
+
+Plugins are for plugin assemblies that generate TypeScript codes for JavaScript libraries and frameworks.
+
+### AssemblyName
+
+A plugin generally provide 2 derived classes from what in Fonlow.WebApiClientGenCore.Abstract, for example:
+
+```c#
+public class ClientApiTsNG2FunctionGen : ClientApiTsFunctionGenBase
+...
+...
+public class ControllersTsNG2ClientApiGen : ControllersTsClientApiGenBase
+...
+```
+
+AssemblyName should be the filename of the assembly file without extension, for example, "Fonlow.WebApiClientGenCore.NG2". And the NuGet package generally has the same ID.
+
+### AsModule
+
+For CLR namespace like "DemoWebApi.DemoData", the code gen will translate to "DemoWebApi_DemoData_Client". And JS/TS libraries and frameworks like Angular require explicit import from the other lib and export, the TypeScript codes generated should be like:
+```js
+export namespace DemoWebApi_DemoData_Client {
+	export interface Address {
+```
+and the caller codes should be like:
+```js
+import { DemoWebApi_DemoData_Client, DemoWebApi_Controllers_Client } from './WebApiCoreNG2FormGroupClientAuto';
+```
+
+AsModule should be true for such cases of opt-in references.
+
+Libraries like jQuery on the other hand prefer opt-out references, and AsModule should be false. The generated codes is like:
+```js
+///<reference path="../typings/jquery/jquery.d.ts" />
+///<reference path="HttpClient.ts" />
+namespace DemoWebApi_DemoData_Client {
+```
+and the caller codes should be like:
+```js
+/// <reference path="../ClientApi/WebApiCoreJQClientAuto.ts"/>
+```
+
+**Remarks:**
+No matter AsModule is true or false, the TypeScript codes are compiled by TypeScript compiler to:
+```js
+var DemoWebApi_DemoData_Client;
+(function (DemoWebApi_DemoData_Client) {
+    let AddressType;
+```
+And the debug build of "NG Build" gives the same. However, the release build will remove these human-readable identifiers / containers.
