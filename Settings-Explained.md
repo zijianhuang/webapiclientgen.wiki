@@ -1,5 +1,13 @@
 # Settings
 
+WebApiClientGen generates client API according to POCO classes/interfaces and API functions grouped by "ControllerBase" declared in assemblies and runtime type info.
+
+And WebApiClientGen receives settings through an API call "api/codegen" with a POST payload of JSON data.
+
+The schema and the semantic meanings of the JSON data are described in "[CodeGenParameters](https://github.com/zijianhuang/webapiclientgen/blob/master/WebApiClientGenCore.Abstract/CodeGenParameters.cs)". And the followig sections give further explaination.
+
+![Packages](/Doc/images/Settings.png)
+
 ## ApiSelection
 
 ### ExcludedControllerNames
@@ -10,11 +18,48 @@
 public string[] ExcludedControllerNames { get; set; }
 ```
 
-WebApiClientGen is focused on Strong Typed Web API, while some Web APIs not strongly typed. Thus this setting excludes them, otherwise, the generated codes are not usable. For such APIs, it is better to hand craft client codes according to their dynamic behaviors.
+WebApiClientGen is focused on strongly typed Web API, while some Web APIs are not strongly typed. Thus this setting excludes them, otherwise, the generated codes of some client APIs are not usable. For such APIs, it is better to hand craft client codes according to their dynamic behaviors.
 
 **Hints**
 
-It is recommended to decorate respective controllers with `[ApiExplorerSettings(IgnoreApi = true)]` instead.
+* Decorating respective controllers with `[ApiExplorerSettings(IgnoreApi = true)]` instead may be more practical, since [ApiExplorerSettingsAttribute](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.apiexplorersettingsattribute) was firstly introduced in .NET Framework 4.5.1, while the early releases of WebApiClientGen were built for .NET Framework 4.5. Therefore, "ExcludedControllerNames" may be considered as obsolete.
+* [ApiExplorerSettingsAttribute](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.apiexplorersettingsattribute) can decorate a controller class or a controller function. If you intend to mix strongly typed API functions and weakly typed ones in the same controller, you may use the attribute to decoreate at the method level.
+
+Typically, a strongly typed API function is associated with such content type in payloads of request and response:
+1. "application/json" for JSON object.
+1. "application/xml" for XML DOM object.
+1. "text/plain" for plain text.
+
+For business applications, often it is technically and semantically more practically to group strong typed calls and weakly typed calls into different controllers. 
+
+If an API function deals with form data, HTML or stream, the function is weakly typed, for examples:
+
+* The accept content type with "application/x-www-form-urlencoded" or "text/html" etc. Typically the function is decorated with [ConsumesAttribute](https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.mvc.consumesattribute).
+
+```c#
+[AllowAnonymous]
+[Consumes("application/x-www-form-urlencoded")]
+[HttpPost]
+public async Task<ActionResult<TokenResponseModel>> Authenticate([FromForm] UsernameModel model,
+...
+
+[HttpPost]
+public async Task<ActionResult<FileResult>> UploadAvatar([FromQuery] string userId, [FromForm] List<IFormFile> files)
+...
+
+```
+
+
+* HTTP headers for business payloads rather than authetication, as WebApiClientGen does not deal with HTTP headers directly.
+
+```c#
+[AllowAnonymous]
+[HttpGet("tokenByRefreshToken")]
+public async Task<ActionResult<TokenResponseModel>> GetTokenWithRefreshToken([FromHeader] string refreshToken, [FromHeader] string username, [FromHeader] Guid connectionId)
+
+...
+```
+
 
 ### DataModelAssemblyNames and CherryPickingMethods
 ```c#
@@ -30,11 +75,12 @@ public int? CherryPickingMethods { get; set; }
 ```
 
 It is a good practice to put data models into a stand-alone assembly, so multiple domain sepcific assemblies could access the same data models without acknowledging the other domains. And such practice is good to generating client side data models too, since you may want to expose only a subset of data models used on the server side. Such stand-alone assemblies make it easier to cherry-pick what you would expose through grouping by assembly.
+
 WebApiClientGen will use the same `CherryPickingMethods` for all assemblies defined in `DataModelAssemblyNames`.
 
 **Remarks**
 
-POCO2TS.exe shares the same CherryPickingMethods setting with WebApiClientGen. POCO2TS.exe uses command line argument to define the setting, while WebApiClientGen uses CodeGen.json.
+POCO2TS.exe shares the same [CherryPickingMethods](https://github.com/zijianhuang/webapiclientgen/wiki/Cherry-picking-methods) setting with WebApiClientGen. POCO2TS.exe uses command line argument to define the setting, while WebApiClientGen uses CodeGen.json.
 
 
 ### DataModels
@@ -59,9 +105,61 @@ public class DataModel
 }
 ```
 
+"DataModels" provides more fine grained control for generating codes, comparing with "DataModelAssemblyNames", as you can tell WebApiClietGen how to generate client codes according to CherryPickingMethods and DataAnnotationsToComments for each assembly.
+
 The server side data models may be used for various purposes and different serialization methods. With `DataModels` you may define a set cherry picking methods for each data model assembly.
 
 If the data model assembly has doc comment describing data annotation attributes, you may want to set DataAnnotationsToComments to false. This is particularly useful when you use OpenApiClientGen to generate a client API for service C, and the client API contains data annotation attributes and respective doc comments. Then you use the client API for service C to build a broker service. When generating client API for the broker service, you want to copy data annotation attributes of service models over through `DataAnnotationsEnabled=true` and `DataAnnotationsToComments=true`. Having `DataAnnotationsToComments =false` avoids duplicating doc comments describing data annotations.
+
+Service codes:
+```c#
+	[DataContract(Namespace = Constants.DataNamespace)]
+	public class IntegralEntity : Entity
+	{
+		[DataMember]
+		public sbyte SByte { get; set; }
+
+		[DataMember]
+		public byte Byte { get; set; }
+
+		[DataMember]
+		public short Short { get; set; }
+
+		[DataMember]
+		public ushort UShort { get; set; }
+
+		[DataMember]
+		public int Int { get; set; }
+
+		[DataMember]
+		public uint UInt { get; set; }
+
+		[Range(-1000, 1000000)]
+		[DataMember]
+		public int ItemCount { get; set; }
+	}
+```
+
+C# client codes:
+```c#
+	[System.Runtime.Serialization.DataContract(Namespace="http://fonlowdemo.com/2020/09")]
+	[System.SerializableAttribute()]
+	public class IntegralEntity : DemoWebApi.DemoData.Base.Client.Entity
+	{
+		
+		[System.Runtime.Serialization.DataMember()]
+		public byte Byte { get; set; }
+		
+		[System.Runtime.Serialization.DataMember()]
+		public int Int { get; set; }
+		
+		/// <summary>
+		/// Range: inclusive between -1000 and 1000000
+		/// </summary>
+		[System.ComponentModel.DataAnnotations.Range(typeof(System.Int32), "-1000", "1000000")]
+		[System.Runtime.Serialization.DataMember()]
+		public int ItemCount { get; set; }
+```
 
 ## ClientApiOutputs (Applied to C# only)
 
@@ -74,7 +172,7 @@ public string CSClientNamespaceSuffix { get; set; } = ".Client";
 
 ```
 
-"Proxy " and "Agent" could be good candidates too.
+"Proxy" and "Agent" could be good candidates too.
 
 ### DataAnnotationsEnabled
 ```c#
@@ -86,7 +184,8 @@ public bool DataAnnotationsEnabled { get; set; }
 ```
 
 When System.ComponentModel.DataAnnotations attributes are used in the data binding of Web API parameters, .NET runtime may validate the incoming data and throw exceptions with sepecific messages, and the client programs which catch resepctive HTTP errors may display the errors.
-If the client API generated is used in a service broker, having these attributes copied over will make the broker have the same abilities of error handling, so the broker handles more of user input errors.
+
+If the client API generated is used in a service broker, having these attributes copied over will make the broker have the same abilities of error handling, so the broker handles more of user input errors, thus reduces the validation workload of the service backend.
 
 ### DataAnnotationsToComments
 ```c#
@@ -98,7 +197,48 @@ public bool DataAnnotationsToComments { get; set; }
 
 ```
 
-Having these in the doc comments is handy for client UI programming. In C#, some UI components may provide data input constraints through reading these attributes.
+This tells WebApiClientGen whether to generate doc comments according to some validation attributes for parameters of API functions, decoreated by some validation attributes.
+
+Service codes:
+```c#
+/// <summary>
+/// Range is with double, not long. Precision of double: ~15-17 digits, while long.MaxValue 9223372036854775807 has 19 decimal digits.
+/// </summary>
+/// <param name="d"></param>
+/// <returns></returns>
+[HttpPost]
+[Route("longRange")]
+public long PostLongWithRange([FromBody, Range(typeof(long), "1000", "9223372036854775800")] long d)
+{
+	if (!ModelState.IsValid)
+	{
+		throw new ArgumentException("Out of range");
+	}
+
+	return d;
+}
+```
+
+
+Client API codes:
+```c#
+/// <summary>
+/// Range is with double, not long. Precision of double: ~15-17 digits, while long.MaxValue 9223372036854775807 has 19 decimal digits.
+/// POST api/Numbers/longRange
+/// </summary>
+/// <param name="d">Range: inclusive between 1000 and 9223372036854775800</param>
+public async Task<long> PostLongWithRangeAsync(long d, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
+{
+	var requestUri = "api/Numbers/longRange";
+...
+```
+
+
+If "DataAnnotationsToComments" is not declared in an instance of setting "DataModel", this setting will be used to determine whether to generate comments for client data models.
+
+**Hints**
+
+* If DataAnnotationsEnabled is true, the validation attribute decoreating the properties of a service class will be copied over to the client POCO class. In such case, you may not want to have generated doc comments since the comments may look redundant.
 
 ### DecorateDataModelWithDataContract and DataContractNamespace
 ```c#
@@ -115,6 +255,10 @@ public string DataContractNamespace { get; set; }
 
 The generated client API codes may be used in a service broker based on .NET Web API, WCF or Biztalk. DataContractAttribute is preferred way of cherry picking and data binding.
 Another reason why DataContractAttribute is preferred is that DataContractAttbibute supports namespace. This is important in complex business applications, service brokers and Biztalks involving tons of data models for different business domains from different vendors.
+
+**Remarks:**
+* Microsoft had stopped investment on WCF and Biztalks, the use cases of such  code gen feature are mostly limited to taking care of legacy WCF backends and Biztalks backends. However, having the DataContract attributes copied over can keep track what opt-in classes and properties can be used across tiers.
+* You may have this false initially and turn it to true when needing to develop a service broker, since having the DataContractAttribute in the generated API is not a breaking change to existing client apps.
 
 ### DecorateDataModelWithSerializable
 Occasionally you may find decorating data models with SerializableAttribute is useful when you client codes really need this attribute.
@@ -172,7 +316,7 @@ So you should then do:
 
 or Visual Studio IDE or alike with do some fix for you, like:
 ```js
-    console.debug(data?.name);
+	console.debug(data?.name);
 ```
 
 In the generated C# codes, you will see:
@@ -180,7 +324,7 @@ In the generated C# codes, you will see:
 [return: System.Diagnostics.CodeAnalysis.MaybeNullAttribute()]
 public DemoWebApi.Controllers.Client.Hero GetHero(long id, Action<System.Net.Http.Headers.HttpRequestHeaders> handleHeaders = null)
 {
-    ......
+	......
 ```
 
 While the attribute decorated on the API function will probably never trigger any CA warning since no other function shall call this API function, the attribute will be replicated in the C# client API codes. [The global nullable context does not apply for generated code files](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references), and the usual call stacks in the clients codes won't trigger a compiler warning anyway. However, the attribute is still good for generating TypeScript codes from the C# client API codes if you are developing a broker service.
@@ -216,7 +360,7 @@ Surely you need to create respective CS Project first and use the csproj folder 
 public bool GenerateBothAsyncAndSync { get; set; }
 ```
 
-Occasionally you may find using block calls may be more convenient, then you may set this to true.
+Occasionally you may find that using block calls may be more convenient, then you may set this to true.
 
 
 ### StringAsString
@@ -224,10 +368,10 @@ Occasionally you may find using block calls may be more convenient, then you may
 /// <summary>
 /// Whether the Web API return string as string, rather than JSON object which is a double quoted string.
 /// </summary>
-public bool StringAsString { get; set; }
+public bool StringAsString { get; set; } = true;
 ```
 
-ASP.NET Core Web API by default returns objects as JSON object, and string as `text/plain`.
+ASP.NET Core Web API by default returns objects as JSON object (Content-Type = "application/json") , and string as text (Content-Type= "text/plain").
 Your Web API should have consistent behavior of serializing strings, text or JSON object.
 
 When StringAsString is true, the generated codes:
@@ -247,6 +391,8 @@ getABCDE(headersHandler?: () => HttpHeaders): Observable<string> {
 	return this.http.get(this.baseUri + 'api/SuperDemo/String', { headers: headersHandler ? headersHandler() : undefined, responseType: 'text' });
 }
 ```
+
+For ASP.NET Core, this should be true, and the default is true.
 
 When StringAsString is false, the generated codes:
 
@@ -268,15 +414,14 @@ getABCDE(headersHandler?: () => HttpHeaders): Observable<string> {
 
 **Remarks:**
 
-How ASP.NET Core responds with string data may depend on multiple factors. According to [MS Docs](https://docs.microsoft.com/en-us/aspnet/core/web-api/advanced/formatting?view=aspnetcore-6.0#browsers-and-content-negotiation):
+* How ASP.NET Core responds with string data may depend on multiple factors. According to [MS Docs](https://docs.microsoft.com/en-us/aspnet/core/web-api/advanced/formatting?view=aspnetcore-6.0#browsers-and-content-negotiation):
 
-By default, when the framework detects that the request is coming from a browser:
+	* By default, when the framework detects that the request is coming from a browser:
 
-The Accept header is ignored.
-The content is returned in JSON, unless otherwise configured.
-This approach provides a more consistent experience across browsers when consuming APIs.
-
-Content negotiation is implemented by ObjectResult. Your Web API function with string as return type will by default return a string as JSON object, that is, with double quotes.
+	* The Accept header is ignored.
+	* The content is returned in JSON, unless otherwise configured.
+	* This approach provides a more consistent experience across browsers when consuming APIs.
+	* Content negotiation is implemented by ObjectResult. Your Web API function with string as return type will by default return a string as JSON object, that is, with double quotes.
 
 ### CamelCase
 ```c#
@@ -291,6 +436,9 @@ public bool? CamelCase { get; set; }
 
 Generally camel casing is preferred.
 
+**Hints:**
+* [camelCasing or PascalCasing](https://github.com/zijianhuang/webapiclientgen/wiki/camelCasing-or-PascalCasing)
+
 ### UseSystemTextJson
 
 ```c#
@@ -300,15 +448,23 @@ Generally camel casing is preferred.
 public bool UseSystemTextJson { get; set; }
 ```
 
+**Remarks:**
+* As of .NET 8, System.Text.Json is fairly comprehensive for many business applications, however, in some scenarios, Newtonsoft.Json is still superior, for example, when handling jagged array as mentioned in [Tricky Array](https://github.com/zijianhuang/webapiclientgen/wiki/Tricky%20Array).
+
 ### ContainerNameSuffix
 ```c#
 /// <summary>
-/// Suffix of container class name if ContainerNameStrategy is not None. The default is "Client".
+/// Client container class name for API functions is by default the API controller name. For example, HeroesController will result in client container class name "Heroes".
+/// And a setting value like "Api" may give "Heroes" a suffix, like "HeroesApi"
 /// </summary>
-public string ContainerNameSuffix { get; set; } = "Client";
+public string ContainerNameSuffix { get; set; }
 ```
 
-"Proxy" could be a good choice too. This improves the readability of generated client API codes in a service broker.
+"Proxy" and "Api" could be a good choice too. This improves the readability of generated client API codes in a service broker.
+
+**Hints:**
+
+* JsPlugin has a similar setting. Having the same setting for each plugin may help resolving potential naming conflicts in JavaScript / TypeScript codes.
 
 ### UseEnsureSuccessStatusCodeEx
 ```c#
@@ -382,7 +538,7 @@ WebApiRequestException caught will reveal more details which you may want to dis
 public bool IncludeEnsureSuccessStatusCodeExBlock { get; set; } = true;
 ```
 
-Alternatively you may have only one set of generated codes containing the WebApiRequestException code block, through setting this to false for generating other client API sets, if all these client API sets are all contained in one assembly, though generally it is recommended to have one client API set per assembly.
+When developing a service broker, you may consume multiple ASP.NET backends with multiple generated .NET client APIs. Only one client API library/assembly should contain the code block of `public static void EnsureSuccessStatusCodeEx()`. Otherwise, the compiler will complain that multiple assemblies declare the same code block.
 
 
 ### HandleHttpRequestHeaders
@@ -414,6 +570,11 @@ public async Task<BulkBillStoreForwardResponseType> BulkBillStoreForwardSpeciali
 
 	var responseMessage = await client.SendAsync(httpRequestMessage);
 ```
+
+This is for you to provide customized HTTP header handlings, for auth, load balancing and business domain filters etc.
+
+This setting impacts on C# and TypeScript codes generated.
+
 ### CancellationTokenEnabled 
 ```c#
 /// <summary>
@@ -492,48 +653,46 @@ and the caller codes should be like:
 ```
 
 **Remarks:**
-No matter AsModule is true or false, the TypeScript codes are compiled by TypeScript compiler to:
+
+* No matter AsModule is true or false, the TypeScript codes are compiled by TypeScript compiler to:
 ```js
 var DemoWebApi_DemoData_Client;
 (function (DemoWebApi_DemoData_Client) {
-    let AddressType;
+	let AddressType;
 ```
 And the debug build of "NG Build" gives the same. However, the release build will remove these human-readable identifiers / containers.
 
+### ClientNamespaceSuffix
+
+```c#
+/// <summary>
+/// Default is ".Client", and the dot will be translate to underscore.
+/// </summary>
+public string ClientNamespaceSuffix { get; set; } = ".Client";
+```
+
+Having a suffix may help resolving potential naming conflicts in JS/TS codes generated.
+
 ### DataAnnotationsToComments
+
+"DataAnnotationsToComments" may be declared at 2 levels:
+1. DataModel for POCO classes in each assembly.
+1. C# client API, or TypeScript client API for each plugin
+
+The relationship between these 2 levels are defined as illustrated in C# codes:
+```c#
+var dataAnnotationsToComments = 
+	(dataModel.DataAnnotationsToComments.HasValue && DataModel.DataAnnotationsToComments.Value) 
+		|| (!dataModel.DataAnnotationsToComments.HasValue && codeGenParameters.ClientApiOutputs.DataAnnotationsToComments);
+```
+
+That is, it is optional to declare in "DataModel". If declared, this will overwrite what in the C#/TypeScript client API level. "DataAnnotationsToComments" at level 2 will tell WebApiClientGen whether to generate doc comments according to some validation attributes.
+
+In ASP.NET, the parameters of API functions may be dedcorated by various validation attributes and the ASP.NET runtime will evaluate the request data according to such attributes and flag "ModelState.IsValid". 
 
 System.ComponentModel.DataAnnotations attributes are translated into Doc Comments, including Required, Range, MaxLength, MinLength, StringLength, DataType and RegularExpression. These attributes can decorate class properties, class fields and API function parameters.
 
 Because JavaScript supports only "number" and "BigInt" and C# .NET support rich numeric types, such rich numeric types may be considered as data constraints and validations, the code gen will generate doc comments for such constraints as well.
-
-Service codes:
-```c#
-	[DataContract(Namespace = Constants.DataNamespace)]
-	public class IntegralEntity : Entity
-	{
-		[DataMember]
-		public sbyte SByte { get; set; }
-
-		[DataMember]
-		public byte Byte { get; set; }
-
-		[DataMember]
-		public short Short { get; set; }
-
-		[DataMember]
-		public ushort UShort { get; set; }
-
-		[DataMember]
-		public int Int { get; set; }
-
-		[DataMember]
-		public uint UInt { get; set; }
-
-		[Range(-1000, 1000000)]
-		[DataMember]
-		public int ItemCount { get; set; }
-	}
-```
 
 TypeScript client codes:
 ```js
