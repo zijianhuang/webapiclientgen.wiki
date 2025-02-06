@@ -1,6 +1,6 @@
 * [Recommended Practices](Recommended-Practices)
 * **[Getting Started](Getting-Started)**
-* [Settings Explained](Settings-Explained)
+* [Settings Explained](https://github.com/zijianhuang/webapiclientgen/blob/master/SettingsExplained.md)
 * [Using the Client API](Using-the-Client-API)
 * [Data Mapping with TypeScript](Data-Mapping-with-TypeScript)
 * [Tricky Array](Tricky-Array)
