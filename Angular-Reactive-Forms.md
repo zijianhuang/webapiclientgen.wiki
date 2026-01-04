@@ -134,6 +134,10 @@ Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core W
 | EmailAddress | email |
 | RegularExpression | pattern |
 
+Hints:
+
+* The transformation from .NET RegularExpressionAttribute to Angular Validators.pattern is through setting `"NgUseRegexAttribute":  1` of plugin `Fonlow.WebApiClientGenCore.NG2FormGroup`. By default `NgUseRegexAttribute` is 0. Only when all regular expressions in RegularExpressionAttribute are compatible with JavaScript regex, it is worth of copying the regular expressions over.
+
 ### [.NET Integral Numeric Type](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types) to Angular Validator
 
 | Type | NG Validator |
@@ -183,45 +187,74 @@ Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core W
 [Typed Reactive Forms:](https://github.com/zijianhuang/webapiclientgen/blob/master/HeroesDemo/src/clientapi/WebApiCoreNG2FormGroupClientAuto.ts)
 
 ```ts
-	export interface IntegralEntity extends DemoWebApi_DemoData_Base_Client.Entity {
-		byte?: number | null;
-		int?: number | null;
+export interface IntegralEntity extends DemoWebApi_DemoData_Base_Client.Entity {
 
-		/** Range: inclusive between -1000 and 1000000 */
-		itemCount?: number | null;
-		sByte?: number | null;
-		short?: number | null;
-		uInt?: number | null;
-		uShort?: number | null;
-	}
-	export interface IntegralEntityFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
-		byte: FormControl<number | null | undefined>,
-		int: FormControl<number | null | undefined>,
+	/** Type: byte, 0 to 255 */
+	byte?: number | null;
 
-		/** Range: inclusive between -1000 and 1000000 */
-		itemCount: FormControl<number | null | undefined>,
-		sByte: FormControl<number | null | undefined>,
-		short: FormControl<number | null | undefined>,
-		uInt: FormControl<number | null | undefined>,
-		uShort: FormControl<number | null | undefined>,
-	}
-	export function CreateIntegralEntityFormGroup() {
-		return new FormGroup<IntegralEntityFormProperties>({
-			emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
-			id: new FormControl<string | null | undefined>(undefined),
-			name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
-			web: new FormControl<string | null | undefined>(undefined, [Validators.pattern('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)')]),
-			byte: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(256)]),
-			int: new FormControl<number | null | undefined>(undefined, [Validators.min(-2147483648), Validators.max(2147483647)]),
-			itemCount: new FormControl<number | null | undefined>(undefined, [Validators.min(-1000), Validators.max(1000000)]),
-			sByte: new FormControl<number | null | undefined>(undefined, [Validators.min(-127), Validators.max(127)]),
-			short: new FormControl<number | null | undefined>(undefined, [Validators.min(-32768), Validators.max(32767)]),
-			uInt: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(4294967295)]),
-			uShort: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(65535)]),
-		});
+	/** Type: int, -2,147,483,648 to 2,147,483,647 */
+	int?: number | null;
 
-	}
+	/**
+	 * Type: int
+	 * Range: inclusive between -1000 and 1000000
+	 */
+	itemCount?: number | null;
 
+	/** Type: sbyte, -128 to 127 */
+	sByte?: number | null;
+
+	/** Type: short, -32,768 to 32,767 */
+	short?: number | null;
+
+	/** Type: uint, 0 to 4,294,967,295 */
+	uInt?: number | null;
+
+	/** Type: ushort, 0 to 65,535 */
+	uShort?: number | null;
+}
+export interface IntegralEntityFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
+
+	/** Type: byte, 0 to 255 */
+	byte: FormControl<number | null | undefined>,
+
+	/** Type: int, -2,147,483,648 to 2,147,483,647 */
+	int: FormControl<number | null | undefined>,
+
+	/**
+	 * Type: int
+	 * Range: inclusive between -1000 and 1000000
+	 */
+	itemCount: FormControl<number | null | undefined>,
+
+	/** Type: sbyte, -128 to 127 */
+	sByte: FormControl<number | null | undefined>,
+
+	/** Type: short, -32,768 to 32,767 */
+	short: FormControl<number | null | undefined>,
+
+	/** Type: uint, 0 to 4,294,967,295 */
+	uInt: FormControl<number | null | undefined>,
+
+	/** Type: ushort, 0 to 65,535 */
+	uShort: FormControl<number | null | undefined>,
+}
+export function CreateIntegralEntityFormGroup() {
+	return new FormGroup<IntegralEntityFormProperties>({
+		emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
+		id: new FormControl<string | null | undefined>(undefined),
+		name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
+		web: new FormControl<string | null | undefined>(undefined, [Validators.pattern(/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/\S*)?$/)]),
+		byte: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(256)]),
+		int: new FormControl<number | null | undefined>(undefined, [Validators.min(-2147483648), Validators.max(2147483647)]),
+		itemCount: new FormControl<number | null | undefined>(undefined, [Validators.min(-1000), Validators.max(1000000)]),
+		sByte: new FormControl<number | null | undefined>(undefined, [Validators.min(-127), Validators.max(127)]),
+		short: new FormControl<number | null | undefined>(undefined, [Validators.min(-32768), Validators.max(32767)]),
+		uInt: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(4294967295)]),
+		uShort: new FormControl<number | null | undefined>(undefined, [Validators.min(0), Validators.max(65535)]),
+	});
+
+}
 ```
 
 ### Intentional Limitations
@@ -231,6 +264,8 @@ Property or field of nested complex objects is not supported.
 Property of field of array is not supported.
 
 Default value of property is not supported, and [System.ComponentModel.DefaultValueAttribute](https://learn.microsoft.com/en-us/dotnet/api/system.componentmodel.defaultvalueattribute) is not supported.
+
+## Extending Generated FormGroup
 
 If you want a FormGroup with nested FormGroups and FormArrays, it is fairly easy to implement at the application codes level, for example:
 
@@ -248,6 +283,7 @@ export function CreateHeroWithNestedFormGroup() {
 }
 ```
 
+Therefore, it is fairly straightforward to extend the generated FormGroup for various purposes in app codes.
 
 ### More Examples of Generated Codes
 
