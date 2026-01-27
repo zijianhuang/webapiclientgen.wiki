@@ -1,4 +1,6 @@
-["As of Angular 14-16, reactive forms are strictly typed by default."](https://angular.io/guide/typed-forms), however, constructing typed FormGroup in TypeScript codes is still a manual process. Before the Angular team would develop respective features, WebApiClientGen can generate client API codes that provide typed FormGroups including validation codes according to annotation attributes decorating class properties or fields. 
+You have already declared rich data constraints in POCO classes, such as various numeric types and validation attributes. If the JSON payload with field values violating the constraints is sent to the ASP.NET Core backend, the validation pipeline can throw validation errors. However, wouldn't it be better that the frontend could validate the payload for the sake of performance and User Experience?
+
+Reactive Forms along with validators is handy for creating a defense line before the data reaching the backend. [Angular 6+ with Reactive Forms <img src="https://raw.githubusercontent.com/zijianhuang/webapiclientgen/refs/heads/master/Doc/icons/nuget-svgrepo-com.svg" height="28" width="28" />](https://www.nuget.org/packages/Fonlow.WebApiClientGenCore.NG2FormGroup/) can generate the FormGroup codes and transform many .NET validation attributes to Angular validators.
 
 Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core Web API](https://www.codeproject.com/Articles/5374226/Generate-Typed-FormGroup-of-Angular-Reactive-Forms)" provides more details about application programming with the generated codes.
 
