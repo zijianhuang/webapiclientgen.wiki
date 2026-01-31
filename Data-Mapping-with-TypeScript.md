@@ -1,23 +1,14 @@
 # Data Types Mapping
 
 ## Simple Types
-The following code snippet may illustrate the mapping between .NET simple types and TypeScript types.
+The following code snippet may illustrate the [mapping between .NET simple types and TypeScript types](https://github.com/zijianhuang/TypeScriptCodeDOM/blob/master/Fonlow.TypeScriptCodeDomCore/TypeMapper.cs).
 ```C#
 static readonly Dictionary<string, string> typeMap = new Dictionary<string, string>()
 {
 	{typeof(int).FullName, "number"},
 	{typeof(uint).FullName, "number"},
 	{typeof(long).FullName, "number"},
-	{typeof(ulong).FullName, "number"},
-	{typeof(short).FullName, "number"},
-	{typeof(ushort).FullName, "number"},
-	{typeof(float).FullName, "number"},
-	{typeof(double).FullName, "number"},
-	{typeof(decimal).FullName, "number"},
-	{typeof(byte).FullName, "number"},
-	{typeof(sbyte).FullName, "number"},
-	{typeof(string).FullName, "string"},
-	{typeof(char).FullName, "string"},
+...
 	{typeof(Guid).FullName, "string"},
 	{typeof(bool).FullName, "boolean"},
 	{typeof(void).FullName, "void"},
@@ -29,31 +20,11 @@ static readonly Dictionary<string, string> typeMap = new Dictionary<string, stri
 };
 ```
 
-**Remarks**
-
-DateOnly is introduced in .NET 6, however, not matured enough for prime time in ASP.NET applications without patching at the application level. Before Microsoft's ASP.NET Core team could fix the issues in .NET 7, [this CodeProject article](https://www.codeproject.com/Articles/5324502/DateOnly-in-ASP-NET-Core-6) provide a solution, with a component from this WebApiClientGen project.
-
 ## Array
-In addition to CLR array, the types illustrated in the following code snippet are translated into TypeScript array.
-
-```C#
-        static readonly System.Collections.Generic.HashSet<string> arrayTypeNames = new System.Collections.Generic.HashSet<string>(
-        new string[]() {
-            typeof(IEnumerable<>).FullName,
-            typeof(IList<>).FullName,
-            typeof(ICollection<>).FullName,
-            typeof(IQueryable<>).FullName,
-            typeof(IReadOnlyList<>).FullName,
-            typeof(List<>).FullName,
-            typeof(System.Collections.ObjectModel.Collection<>).FullName,
-            typeof(IReadOnlyCollection<>).FullName
-       }
-       );
-```
-
+In addition to CLR array, the types derived from IEnumerable<> are translated into TypeScript array.
 **Hints:**
 
-Since Javascript supports only single dimensional array, this article "[Tricky Array](Tricky-Array)" may help you to deal with multidimensional array.
+Since JavaScript supports only single dimensional array, this article "[Tricky Array](Tricky-Array)" may help you to deal with multidimensional array.
 
 ## Dictionary and KeyValuePair
 A dictionary is based on a hash table available only at run time, and it is generally impossible to transport a hash table over wire. However, common practices are to transport the key / value pairs in a list, and it is up to the client programs to decide whether to reassemble the list into a dictionary, or just use the list through indexer. 
@@ -107,7 +78,7 @@ Byte array is supported only in HTTP GET. For jQuery and Angular 2, the return t
 
 ## Generics
 
-TypeScript supports [generics](https://www.typescriptlang.org/docs/handbook/generics.html), and WebApiClientGen 2.5 supports [custom generic classes](Generics).
+TypeScript supports [generics](https://www.typescriptlang.org/docs/handbook/2/generics.html), and WebApiClientGen supports.
 
 **Remarks:**
 
