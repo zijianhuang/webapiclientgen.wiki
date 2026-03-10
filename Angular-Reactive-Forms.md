@@ -95,21 +95,9 @@ Article "[Generate Typed FormGroup of Angular Reactive Forms with ASP.NET Core W
 		givenName?: string | null;
 		surname?: string | null;
 	}
-	export interface PersonFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
 
-		/** Data type: Date */
-		baptised: FormControl<Date | null | undefined>,
-
-		/**
-		 * Date of Birth.
-		 * This is optional.
-		 */
-		dob: FormControl<Date | null | undefined>,
-		givenName: FormControl<string | null | undefined>,
-		surname: FormControl<string | null | undefined>,
-	}
 	export function CreatePersonFormGroup() {
-		return new FormGroup<PersonFormProperties>({
+		return new FormGroup({
 			emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
 			id: new FormControl<string | null | undefined>(undefined),
 			name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
@@ -215,34 +203,9 @@ export interface IntegralEntity extends DemoWebApi_DemoData_Base_Client.Entity {
 	/** Type: ushort, 0 to 65,535 */
 	uShort?: number | null;
 }
-export interface IntegralEntityFormProperties extends DemoWebApi_DemoData_Base_Client.EntityFormProperties {
 
-	/** Type: byte, 0 to 255 */
-	byte: FormControl<number | null | undefined>,
-
-	/** Type: int, -2,147,483,648 to 2,147,483,647 */
-	int: FormControl<number | null | undefined>,
-
-	/**
-	 * Type: int
-	 * Range: inclusive between -1000 and 1000000
-	 */
-	itemCount: FormControl<number | null | undefined>,
-
-	/** Type: sbyte, -128 to 127 */
-	sByte: FormControl<number | null | undefined>,
-
-	/** Type: short, -32,768 to 32,767 */
-	short: FormControl<number | null | undefined>,
-
-	/** Type: uint, 0 to 4,294,967,295 */
-	uInt: FormControl<number | null | undefined>,
-
-	/** Type: ushort, 0 to 65,535 */
-	uShort: FormControl<number | null | undefined>,
-}
 export function CreateIntegralEntityFormGroup() {
-	return new FormGroup<IntegralEntityFormProperties>({
+	return new FormGroup({
 		emailAddress: new FormControl<string | null | undefined>(undefined, [Validators.email, Validators.maxLength(255)]),
 		id: new FormControl<string | null | undefined>(undefined),
 		name: new FormControl<string | null | undefined>(undefined, [Validators.required, Validators.minLength(2), Validators.maxLength(255)]),
@@ -271,16 +234,18 @@ Default value of property is not supported, and [System.ComponentModel.DefaultVa
 
 If you want a FormGroup with nested FormGroups and FormArrays, it is fairly easy to implement at the application codes level, for example:
 
-```js
-export interface HeroWithNestedFormProperties extends DemoWebApi_Controllers_Client.HeroFormProperties {
-    address?: FormGroup<DemoWebApi_DemoData_Client.AddressFormProperties>,
-    phoneNumbers?: FormArray<FormGroup<DemoWebApi_DemoData_Client.PhoneNumberFormProperties>>,
+```ts
+type HeroFormProperties = InnerOfFormGroup<ReturnType<typeof DemoWebApi_Controllers_Client.CreateHeroFormGroup>>;
+
+export interface HeroWithNestedFormProperties extends HeroFormProperties {
+    address?: ReturnType<typeof DemoWebApi_DemoData_Client.CreateAddressFormGroup>,
+    phoneNumbers?: FormArray<ReturnType<typeof DemoWebApi_DemoData_Client.CreatePhoneNumberFormGroup>>,
 }
 
 export function CreateHeroWithNestedFormGroup() {
     const fg: FormGroup<HeroWithNestedFormProperties> = DemoWebApi_Controllers_Client.CreateHeroFormGroup();
     fg.controls.address = DemoWebApi_DemoData_Client.CreateAddressFormGroup();
-    fg.controls.phoneNumbers = new FormArray<FormGroup<DemoWebApi_DemoData_Client.PhoneNumberFormProperties>>([]);
+    fg.controls.phoneNumbers = new FormArray<ReturnType<typeof DemoWebApi_DemoData_Client.CreatePhoneNumberFormGroup>>([]);
     return fg;
 }
 ```
