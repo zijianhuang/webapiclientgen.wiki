@@ -423,9 +423,7 @@ Since Javascript supports only single dimensional array, this article "[Tricky A
 
 **Hints**
 
-[Help Pages and Strongly Typed Client API](Help-Pages-and-Strongly-Typed-Client-API) describes how to make doc comments of API controller available to the client API codes generated. 
-
-Crafting some batch files may automate the steps above at some degree. For more details, you may download the whole VS solution of this open source project and inspect those batch files included in VS projects. And it is recommended to make the client API library be strong named, if you decide to publish the assembly only, since some client programmers may have their client programs strong named.
+* Crafting some batch or Powershell files may automate the steps above at some degree. For more details, you may download the whole VS solution of this open source project and inspect those batch files included in VS projects. And it is recommended to make the client API library be strong named, if you decide to publish the assembly only, since some client programmers may have their client programs strong named.
 
 And it shouldn't be hard to write scripts to automate some steps altogether for Continuous Integration.
 
