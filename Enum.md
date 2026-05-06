@@ -11,7 +11,8 @@ All custom enum types are translated to client enum types with the same semantic
 ### String Enum
 
 ```cs
-	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]// or [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
+	[JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+       // or [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
 	public enum MedicalContraindiationResponseTypeReason
 	{
 
